@@ -87,6 +87,7 @@
     ['error.html', 'Error pages', 'templates'],
     ['settings.html', 'Settings page', 'templates'],
     ['app-shell.html', 'App shell', 'templates'],
+    ['platform-shell.html', 'Platform shell', 'templates'],
     ['email.html', 'Transactional email', 'templates'],
   ];
   const GROUPS = {

@@ -1,0 +1,181 @@
+<!-- @dsCard group="Templates" -->
+<!doctype html>
+<html lang="en" data-status="beta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Platform shell</title>
+<script src="_site.js"></script>
+<link rel="stylesheet" href="_preview.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="../templates/app-shell.css">
+<link rel="stylesheet" href="../templates/platform-shell.css">
+<link rel="stylesheet" href="_docs.css">
+<link rel="stylesheet" href="platform-demo/_demo.css">
+<script src="platform-demo/shell.js"></script>
+<style>
+  /* Preview chrome only: each example is a fixed box the shell fills. */
+  .shell-demo { margin-top: var(--space-6); }
+  .shell-demo > h2 { font-size: var(--text-lg); font-weight: 600; margin: 0 0 var(--space-2); }
+  .shell-demo > p { margin: 0 0 var(--space-3); color: var(--ink-soft); max-width: 70ch; }
+  .shell-scroll { overflow-x: auto; padding-bottom: var(--space-2); }
+  .shell-frame { border: 1px solid var(--line-strong); border-radius: var(--radius-card); overflow: hidden; }
+  .shell-frame.light { color-scheme: light; }
+  .shell-frame.dark { color-scheme: dark; }
+  .shell-frame .app-shell { height: 560px; }
+  .shell-frame.w1280 { width: 1280px; }
+  .shell-frame.w390 { width: 390px; max-width: 100%; }
+  .phones { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .phones > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); min-width: 0; max-width: 100%; }
+</style>
+</head>
+<body>
+<h1>Platform shell</h1>
+<p class="sub">One frame around every first-party page of an internal platform. The bar and the page rail stay still and only the page cross-fades, so Home, Work, Ideas, Architecture and Status feel like one product. Apps you didn't build sit behind the grid button and open in their own tab.</p>
+<p><a class="link" href="platform-demo/index.html">Open the two-page demo</a> to see the cross-fade between Home and Work.</p>
+
+<section class="shell-demo" aria-labelledby="t-wide">
+  <h2 id="t-wide">Desktop, 1280px</h2>
+  <p>Brand, the page as a crumb, the page's own actions, then the grid button for apps. Pages are the side rail. Open the grid to see the apps.</p>
+  <div class="shell-scroll"><div class="shell-frame light w1280" data-shell="wide" data-page="work"></div></div>
+</section>
+
+<section class="shell-demo" aria-labelledby="t-rail">
+  <h2 id="t-rail">Desktop, rail collapsed, dark</h2>
+  <p>A page that needs the room (Architecture, with its own views list and details) sets <code>data-sidebar="collapsed"</code>. Hover or tab through the rail to see each label.</p>
+  <div class="shell-scroll"><div class="shell-frame dark w1280" data-shell="rail" data-page="architecture" data-collapsed></div></div>
+</section>
+
+<section class="shell-demo" aria-labelledby="t-phone">
+  <h2 id="t-phone">Phone, 390px</h2>
+  <p>The mark and the page's name. Tap the name to drop the pages down from under the bar. Here the drop-down opens over this whole docs page; the demo shows it in place.</p>
+  <div class="phones">
+    <div><span class="panel-label">Light</span><div class="shell-frame light w390" data-shell="pl" data-page="home"></div></div>
+    <div><span class="panel-label">Dark</span><div class="shell-frame dark w390" data-shell="pd" data-page="status"></div></div>
+  </div>
+</section>
+
+<div class="docs">
+  <section data-doc="usage">
+    <h2>Use it</h2>
+<pre tabindex="0">@import '@brignano/design/tokens.css';
+@import '@brignano/design/components.css';
+@import '@brignano/design/templates/app-shell.css';
+@import '@brignano/design/templates/platform-shell.css';
+
+&lt;body&gt;
+&lt;div class="app-shell platform-shell" data-sidebar="expanded"&gt;
+  &lt;div class="app-shell-grid"&gt;
+    &lt;header class="site-header"&gt;
+      &lt;div class="site-header-inner"&gt;
+        &lt;a class="site-brand" href="/"&gt;…mark…&lt;span class="platform-name"&gt;Homelab&lt;/span&gt;&lt;/a&gt;
+        &lt;span class="platform-crumb"&gt;Work&lt;/span&gt;
+        &lt;button type="button" class="platform-page-button" popovertarget="app-nav"&gt;
+          Work&lt;span class="visually-hidden"&gt;, switch page&lt;/span&gt;…chevron-down…
+        &lt;/button&gt;
+        &lt;div class="site-actions"&gt;
+          &lt;button type="button" class="btn btn-secondary btn-sm"&gt;…refresh-cw…&lt;span class="platform-action-label"&gt;Refresh&lt;/span&gt;&lt;/button&gt;
+          &lt;button type="button" class="btn btn-ghost btn-icon"
+                  popovertarget="platform-apps" aria-label="Apps"&gt;…layout-grid…&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div class="popover platform-apps" id="platform-apps" popover&gt;
+      &lt;p class="platform-apps-title" id="apps-title"&gt;Apps&lt;/p&gt;
+      &lt;ul aria-labelledby="apps-title"&gt;
+        &lt;li&gt;&lt;a class="platform-app" href="https://…" target="_blank" rel="noopener"&gt;
+          &lt;span class="platform-app-icon" aria-hidden="true"&gt;…logo…&lt;/span&gt;
+          &lt;span class="platform-app-name link-external"&gt;Jellyfin&lt;/span&gt;
+          &lt;span class="visually-hidden"&gt; (opens in a new tab)&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;nav class="app-sidebar" id="app-nav" popover aria-label="Pages"&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="/work" aria-current="page"&gt;&lt;svg class="icon" aria-hidden="true"&gt;…&lt;/svg&gt;
+          &lt;span class="app-sidebar-label"&gt;Work&lt;/span&gt;
+          &lt;span class="platform-hint"&gt;Issues and PRs across repos&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;button type="button" class="btn btn-ghost btn-icon app-sidebar-toggle"
+              aria-controls="app-nav" aria-expanded="true"
+              aria-label="Collapse sidebar"&gt;…chevron-left…
+        &lt;span class="platform-toggle-label" aria-hidden="true"&gt;Collapse&lt;/span&gt;&lt;/button&gt;
+    &lt;/nav&gt;
+    &lt;main class="app-main" id="main"&gt;…&lt;/main&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- in each page's &lt;head&gt;: prerender a page as the pointer rests on its link --&gt;
+&lt;script type="speculationrules"&gt;
+{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}
+&lt;/script&gt;</pre>
+  </section>
+
+  <div class="two">
+    <section data-doc="use-when">
+      <h2>Use when</h2>
+      <ul>
+        <li>An internal platform of pages you built yourself, all on one origin (<code>home.&lt;domain&gt;/work</code>, <code>/ideas</code> …), that should feel like one product.</li>
+        <li>You also want a quick way out to the third-party apps people use beside them.</li>
+      </ul>
+    </section>
+    <section data-doc="dont-use">
+      <h2>Don't use when</h2>
+      <ul>
+        <li>A public product site. It keeps its own header and brand.</li>
+        <li>Wrapping a third-party app. Link out to it; never reskin it.</li>
+        <li>One app with several views. The app shell alone is enough.</li>
+        <li>Pages on different origins. The cross-fade only works on one.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="two">
+    <div>
+      <h2>Layout</h2>
+      <ul>
+        <li>48rem and up: brand and a "/ page" crumb, the page's own actions, and the grid button at the end. Pages are the app shell's side rail, expanded or collapsed.</li>
+        <li>Under 48rem: the mark and the page's name. The name opens the same <code>&lt;nav&gt;</code> as a drop-down under the bar, with a short hint beside each page. No menu button, no second list.</li>
+        <li>Page actions keep only their icon on a phone when their words are in <code>.platform-action-label</code>, so the bar holds one line.</li>
+        <li>Apps sit only behind the grid button (and as tiles on a home page), never in the rail.</li>
+        <li>Everything else, widths, the rail's tooltips and the detail panel, is the <a class="link" href="app-shell.html">app shell</a>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Moving between pages</h2>
+      <ul>
+        <li>The template turns on cross-document view transitions. With the shell as a direct child of <code>&lt;body&gt;</code>, the bar and the rail are named, so they stay put while the page fades over <code>--duration</code>.</li>
+        <li>Under <code>prefers-reduced-motion</code> the page changes at once.</li>
+        <li>Speculation rules prerender a page as the pointer rests on its link, so the fade starts without a wait.</li>
+        <li>No script beyond the app shell's collapse toggle. While the rail is expanded the toggle reads "Collapse"; collapsed, it's the chevron alone.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section data-doc="a11y">
+    <h2>Accessibility</h2>
+    <ul>
+      <li>The rail is a <code>&lt;nav aria-label="Pages"&gt;</code> and the current page has <code>aria-current="page"</code>.</li>
+      <li>On a phone the page's name is a button that opens the nav as a popover, so it reports expanded and collapsed. Its name says what it does: "Work, switch page". Esc, a tap outside or the button again closes it, and Tab moves from the button into the list.</li>
+      <li>The grid button is named "Apps". Each app link says "(opens in a new tab)" to screen readers and shows the external-link icon to everyone.</li>
+      <li>The rail keeps the app shell's rules: hidden labels stay in each link and show on hover and keyboard focus.</li>
+      <li>The page button, rail links and app tiles reach 44px on touch.</li>
+    </ul>
+  </section>
+</div>
+<script>
+  document.querySelectorAll('[data-shell]').forEach((frame) => {
+    frame.innerHTML = platformShell({
+      id: frame.dataset.shell,
+      page: frame.dataset.page,
+      collapsed: frame.hasAttribute('data-collapsed'),
+      base: 'platform-demo/',
+      actions: frame.dataset.page === 'work' ? `<button type="button" class="btn btn-secondary btn-sm">${platformIcons.refresh}<span class="platform-action-label">Refresh</span></button>` : '',
+      main: '<div class="demo-page"><h1>Page content</h1><p class="lede">Each page draws its own content here. Demo data only.</p><div class="stat-grid"><div class="stat"><span class="stat-label">Waiting on you</span><span class="stat-value">2</span></div><div class="stat"><span class="stat-label">In progress</span><span class="stat-value">4</span></div><div class="stat"><span class="stat-label">Up next</span><span class="stat-value">17</span></div></div></div>',
+    });
+    // Links in the docs frames go nowhere.
+    frame.querySelectorAll('.app-sidebar a, .site-brand').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+  });
+  platformWire(document);
+</script>
+</body>
+</html>
