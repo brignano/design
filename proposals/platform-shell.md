@@ -29,7 +29,7 @@ https://claude.ai/artifact/1MmubUv9Vr3Tg9rtUYMDpA (phone 390px and desktop
 collapse, tooltips). It adds the bar's crumb and phone page button, the phone
 drop-down (the same `<nav>` opened as a popover), the apps popover, and the
 cross-document view transition with the bar and rail held still. Docs page
-`previews/platform-shell.html`; two-page demo `previews/platform-shell/`.
+`previews/platform-shell.html`; two-page demo `previews/platform-demo/`.
 Five Lucide icons join the set: layout-grid, list-todo, lightbulb, workflow,
 activity. See ADR-0026.
 

@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="../templates/app-shell.css">
 <link rel="stylesheet" href="../templates/platform-shell.css">
 <link rel="stylesheet" href="_docs.css">
-<link rel="stylesheet" href="platform-shell/_demo.css">
-<script src="platform-shell/shell.js"></script>
+<link rel="stylesheet" href="platform-demo/_demo.css">
+<script src="platform-demo/shell.js"></script>
 <style>
   /* Preview chrome only: each example is a fixed box the shell fills. */
   .shell-demo { margin-top: var(--space-6); }
@@ -26,13 +26,13 @@
   .shell-frame.w1280 { width: 1280px; }
   .shell-frame.w390 { width: 390px; max-width: 100%; }
   .phones { display: flex; flex-wrap: wrap; gap: var(--space-4); }
-  .phones > div { display: grid; gap: var(--space-2); }
+  .phones > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); min-width: 0; max-width: 100%; }
 </style>
 </head>
 <body>
 <h1>Platform shell</h1>
 <p class="sub">One frame around every first-party page of an internal platform. The bar and the page rail stay still and only the page cross-fades, so Home, Work, Ideas, Architecture and Status feel like one product. Apps you didn't build sit behind the grid button and open in their own tab.</p>
-<p><a class="link" href="platform-shell/index.html">Open the two-page demo</a> to see the cross-fade between Home and Work.</p>
+<p><a class="link" href="platform-demo/index.html">Open the two-page demo</a> to see the cross-fade between Home and Work.</p>
 
 <section class="shell-demo" aria-labelledby="t-wide">
   <h2 id="t-wide">Desktop, 1280px</h2>
@@ -166,7 +166,7 @@
       id: frame.dataset.shell,
       page: frame.dataset.page,
       collapsed: frame.hasAttribute('data-collapsed'),
-      base: 'platform-shell/',
+      base: 'platform-demo/',
       actions: frame.dataset.page === 'work' ? `<button type="button" class="btn btn-secondary btn-sm">${platformIcons.refresh}Refresh</button>` : '',
       main: '<div class="demo-page"><h1>Page content</h1><p class="lede">Each page draws its own content here. Demo data only.</p><div class="stat-grid"><div class="stat"><span class="stat-label">Waiting on you</span><span class="stat-value">2</span></div><div class="stat"><span class="stat-label">In progress</span><span class="stat-value">4</span></div><div class="stat"><span class="stat-label">Up next</span><span class="stat-value">17</span></div></div></div>',
     });
