@@ -74,7 +74,7 @@
           Work&lt;span class="visually-hidden"&gt;, switch page&lt;/span&gt;…chevron-down…
         &lt;/button&gt;
         &lt;div class="site-actions"&gt;
-          …this page's actions…
+          &lt;button type="button" class="btn btn-secondary btn-sm"&gt;…refresh-cw…&lt;span class="platform-action-label"&gt;Refresh&lt;/span&gt;&lt;/button&gt;
           &lt;button type="button" class="btn btn-ghost btn-icon"
                   popovertarget="platform-apps" aria-label="Apps"&gt;…layout-grid…&lt;/button&gt;
         &lt;/div&gt;
@@ -97,7 +97,8 @@
       &lt;/ul&gt;
       &lt;button type="button" class="btn btn-ghost btn-icon app-sidebar-toggle"
               aria-controls="app-nav" aria-expanded="true"
-              aria-label="Collapse sidebar"&gt;…chevron-left…&lt;/button&gt;
+              aria-label="Collapse sidebar"&gt;…chevron-left…
+        &lt;span class="platform-toggle-label" aria-hidden="true"&gt;Collapse&lt;/span&gt;&lt;/button&gt;
     &lt;/nav&gt;
     &lt;main class="app-main" id="main"&gt;…&lt;/main&gt;
   &lt;/div&gt;
@@ -134,6 +135,7 @@
       <ul>
         <li>48rem and up: brand and a "/ page" crumb, the page's own actions, and the grid button at the end. Pages are the app shell's side rail, expanded or collapsed.</li>
         <li>Under 48rem: the mark and the page's name. The name opens the same <code>&lt;nav&gt;</code> as a drop-down under the bar, with a short hint beside each page. No menu button, no second list.</li>
+        <li>Page actions keep only their icon on a phone when their words are in <code>.platform-action-label</code>, so the bar holds one line.</li>
         <li>Apps sit only behind the grid button (and as tiles on a home page), never in the rail.</li>
         <li>Everything else, widths, the rail's tooltips and the detail panel, is the <a class="link" href="app-shell.html">app shell</a>.</li>
       </ul>
@@ -144,7 +146,7 @@
         <li>The template turns on cross-document view transitions. With the shell as a direct child of <code>&lt;body&gt;</code>, the bar and the rail are named, so they stay put while the page fades over <code>--duration</code>.</li>
         <li>Under <code>prefers-reduced-motion</code> the page changes at once.</li>
         <li>Speculation rules prerender a page as the pointer rests on its link, so the fade starts without a wait.</li>
-        <li>No script beyond the app shell's collapse toggle.</li>
+        <li>No script beyond the app shell's collapse toggle. While the rail is expanded the toggle reads "Collapse"; collapsed, it's the chevron alone.</li>
       </ul>
     </div>
   </section>
@@ -167,7 +169,7 @@
       page: frame.dataset.page,
       collapsed: frame.hasAttribute('data-collapsed'),
       base: 'platform-demo/',
-      actions: frame.dataset.page === 'work' ? `<button type="button" class="btn btn-secondary btn-sm">${platformIcons.refresh}Refresh</button>` : '',
+      actions: frame.dataset.page === 'work' ? `<button type="button" class="btn btn-secondary btn-sm">${platformIcons.refresh}<span class="platform-action-label">Refresh</span></button>` : '',
       main: '<div class="demo-page"><h1>Page content</h1><p class="lede">Each page draws its own content here. Demo data only.</p><div class="stat-grid"><div class="stat"><span class="stat-label">Waiting on you</span><span class="stat-value">2</span></div><div class="stat"><span class="stat-label">In progress</span><span class="stat-value">4</span></div><div class="stat"><span class="stat-label">Up next</span><span class="stat-value">17</span></div></div></div>',
     });
     // Links in the docs frames go nowhere.

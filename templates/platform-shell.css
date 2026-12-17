@@ -18,7 +18,7 @@
              Work<span class="visually-hidden">, switch page</span>…chevron-down…
            </button>
            <div class="site-actions">
-             …page actions (a Refresh button, a filter)…
+             <button type="button" class="btn btn-secondary btn-sm">…icon…<span class="platform-action-label">Refresh</span></button>
              <button type="button" class="btn btn-ghost btn-icon"
                      popovertarget="platform-apps" aria-label="Apps">…layout-grid…</button>
            </div>
@@ -53,6 +53,8 @@
      drops the pages down from under the bar, each with its .platform-hint.
      It is the same <nav> as the rail, opened as a popover, so no menu button
      and no second list. Esc, a tap outside or the name again closes it.
+   - Page actions: put a button's words in .platform-action-label and on a
+     phone it shrinks to its icon, so the bar never wraps.
    - Apps: third-party apps (Jellyfin, Grafana) never go in the rail. They sit
      behind the app-grid button, open in a new tab and show the external-link
      icon. Their own look is never touched.
@@ -118,6 +120,20 @@
     white-space: nowrap;
   }
 
+  /* Phone: a page action keeps its icon and its name for screen readers;
+     the visible words come back at 48rem. */
+  @container app-shell (width < 48rem) {
+    .platform-shell .site-actions .platform-action-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .platform-shell .site-actions .btn:has(> .platform-action-label) { aspect-ratio: 1; padding: 0; }
+  }
+
   /* ── Phone: the rail drops down from under the bar ────────────────────── */
   .platform-hint { display: none; }
   .platform-shell .app-sidebar[popover]:popover-open {
@@ -138,6 +154,12 @@
       position-anchor: --platform-bar;
       top: anchor(bottom);
     }
+  }
+  /* Dim the page under the list, never the bar: the name that closes it
+     must still look tappable. */
+  .platform-shell .app-sidebar[popover]::backdrop { inset: 57px 0 0; }
+  @supports (top: anchor(bottom)) {
+    .platform-shell .app-sidebar[popover]::backdrop { position-anchor: --platform-bar; top: anchor(bottom); }
   }
   @starting-style {
     .platform-shell .app-sidebar[popover]:popover-open { opacity: 0; transform: translateY(-8px); }
@@ -209,6 +231,21 @@
   .platform-app-name { max-width: 100%; overflow-wrap: anywhere; }
   .platform-app-name.link-external::after { color: var(--ink-soft); }
 
+  /* ── The collapse toggle says what it does while there's room ───────── */
+  .platform-toggle-label { display: none; }
+  .platform-shell[data-sidebar='expanded'] .app-sidebar-toggle {
+    align-self: stretch;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    width: auto;
+    aspect-ratio: auto;
+    padding-inline: var(--space-3);
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+  .platform-shell[data-sidebar='expanded'] .platform-toggle-label { display: inline; }
+
   /* ── 48rem and up: brand, crumb and the rail ──────────────────────────── */
   @container app-shell (min-width: 48rem) {
     .platform-shell .site-brand > .platform-name { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
@@ -226,6 +263,7 @@
 
   @media (pointer: coarse) {
     .platform-page-button { min-height: 44px; }
+    .platform-shell .site-brand { justify-content: center; min-width: 44px; min-height: 44px; }
   }
   @media (forced-colors: active) {
     .platform-app:focus-visible, .platform-page-button:focus-visible { outline-color: CanvasText; }

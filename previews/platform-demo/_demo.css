@@ -13,3 +13,5 @@ body { margin: 0; background-color: var(--bg); color: var(--ink); font-family: v
 .demo-tiles a:hover { background-color: var(--surface-hover); }
 .demo-tiles a:focus-visible { outline: 2px solid var(--action-ink); outline-offset: 2px; }
 
+.demo-page .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 30rem) { .demo-page { padding: var(--space-4); } .demo-page h1 { font-size: var(--text-xl); } }

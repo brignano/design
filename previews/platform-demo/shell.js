@@ -55,7 +55,7 @@
         <ul>${links}
         </ul>
       </div>
-      <button type="button" class="btn btn-ghost btn-icon app-sidebar-toggle" aria-controls="${id}-nav" aria-expanded="${expanded}" aria-label="${expanded ? 'Collapse sidebar' : 'Expand sidebar'}">${svg(I.left)}</button>
+      <button type="button" class="btn btn-ghost btn-icon app-sidebar-toggle" aria-controls="${id}-nav" aria-expanded="${expanded}" aria-label="${expanded ? 'Collapse sidebar' : 'Expand sidebar'}">${svg(I.left)}<span class="platform-toggle-label" aria-hidden="true">Collapse</span></button>
     </nav>
     <main class="app-main" id="${id}-main">${main}</main>
   </div>
