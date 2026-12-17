@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-mark="teal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home · Platform shell demo</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../_fonts.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../components.css">
+<link rel="stylesheet" href="../../templates/app-shell.css">
+<link rel="stylesheet" href="../../templates/platform-shell.css">
+<link rel="stylesheet" href="_demo.css">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<script src="shell.js"></script>
+</head>
+<body>
+<script>
+  document.write(platformShell({ id: 'p', page: 'home', main: `
+  <div class="demo-page">
+    <h1>Everything at home is running</h1>
+    <p class="lede">Demo data. Go to Work in the rail, or tap Home in the bar on a phone: the bar stays still and only this page fades.</p>
+    <div class="stat-grid">
+      <div class="stat"><span class="stat-label">Processor</span><span class="stat-value">12%</span></div>
+      <div class="stat"><span class="stat-label">Memory used</span><span class="stat-value">9.1 GB</span></div>
+      <div class="stat"><span class="stat-label">Disk used</span><span class="stat-value">63%</span></div>
+    </div>
+    <h2>Things I built</h2>
+    <ul class="demo-tiles">
+      <li><a href="work.html">Work</a></li>
+      <li><a href="#">Ideas</a></li>
+      <li><a href="#">Architecture</a></li>
+      <li><a href="#">Status</a></li>
+    </ul>
+  </div>` }));
+  platformWire(document);
+</script>
+</body>
+</html>

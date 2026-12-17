@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-mark="teal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work · Platform shell demo</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../_fonts.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../components.css">
+<link rel="stylesheet" href="../../templates/app-shell.css">
+<link rel="stylesheet" href="../../templates/platform-shell.css">
+<link rel="stylesheet" href="_demo.css">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<script src="shell.js"></script>
+</head>
+<body>
+<script>
+  document.write(platformShell({ id: 'p', page: 'work',
+    actions: `<button type="button" class="btn btn-secondary btn-sm">${platformIcons.refresh}Refresh</button>`,
+    main: `
+  <div class="demo-page">
+    <h1>Work</h1>
+    <p class="lede">23 open across 10 repos. Demo data.</p>
+    <div class="stat-grid">
+      <div class="stat"><span class="stat-label">Waiting on you</span><span class="stat-value">2</span></div>
+      <div class="stat"><span class="stat-label">In progress</span><span class="stat-value">4</span></div>
+      <div class="stat"><span class="stat-label">Up next</span><span class="stat-value">17</span></div>
+    </div>
+    <ul class="demo-list">
+      <li><span>Roll out the platform shell</span><span class="pill pill-attention">Needs you</span></li>
+      <li><span>Platform shell</span><span class="pill pill-info">In progress</span></li>
+      <li><span>Edge labels overlap</span><span class="pill pill-info">In progress</span></li>
+      <li><span>Retry a flaky step</span><span class="pill">Next</span></li>
+      <li><span>Opening hours card</span><span class="pill">Next</span></li>
+    </ul>
+  </div>` }));
+  platformWire(document);
+</script>
+</body>
+</html>

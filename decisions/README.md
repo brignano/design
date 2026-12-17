@@ -33,3 +33,4 @@ record is only edited to mark it superseded; a change of mind is a new record.
 | [0023](0023-audit.md) | Apps are audited against the system, with one escape hatch | 2026-11-24 |
 | [0024](0024-cursor-look.md) | The cursor look: a caret, a comment label, heavy headings | 2026-11-26 |
 | [0025](0025-icon-stroke-tokens.md) | An icon's stroke is three tokens, one rule per kit | 2026-11-26 |
+| [0026](0026-platform-shell.md) | The platform shell is the app shell plus a bar, and pages cross-fade | 2026-12-17 |
