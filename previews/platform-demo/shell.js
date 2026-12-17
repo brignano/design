@@ -29,7 +29,7 @@
     const links = PAGES.map(([key, name, hint, href]) => `
           <li><a href="${href === '#' ? '#' : base + href}"${key === page ? ' aria-current="page"' : ''}>${svg(I[key])}<span class="app-sidebar-label">${name}</span><span class="platform-hint">${hint}</span></a></li>`).join('');
     const apps = APPS.map(([mono, name]) => `
-          <li><a class="platform-app" href="https://example.com/" target="_blank" rel="noopener"><span class="platform-app-icon" aria-hidden="true">${mono}</span><span class="platform-app-name link-external">${name}</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>`).join('');
+          <li><a class="platform-app" href="https://example.com/" target="_blank" rel="noopener"><span class="platform-app-icon" aria-hidden="true">${mono}</span><span class="platform-app-name">${name}</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>`).join('');
     const expanded = !collapsed;
     return `
 <div class="app-shell platform-shell" data-sidebar="${collapsed ? 'collapsed' : 'expanded'}">

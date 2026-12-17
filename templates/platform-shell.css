@@ -29,7 +29,7 @@
          <ul aria-labelledby="apps-title">
            <li><a class="platform-app" href="https://jellyfin.…" target="_blank" rel="noopener">
              <span class="platform-app-icon" aria-hidden="true">…logo or two letters…</span>
-             <span class="platform-app-name link-external">Jellyfin</span>
+             <span class="platform-app-name">Jellyfin</span>
              <span class="visually-hidden"> (opens in a new tab)</span></a></li>
          </ul>
        </div>
@@ -57,7 +57,7 @@
      phone it shrinks to its icon, so the bar never wraps.
    - Apps: third-party apps (Jellyfin, Grafana) never go in the rail. They sit
      behind the app-grid button, open in a new tab and show the external-link
-     icon. Their own look is never touched.
+     icon in the tile's corner. Their own look is never touched.
    - Cross-fade: every page is on one origin (home.<domain>/work, /ideas …),
      and this file turns on cross-document view transitions. When the shell
      is a direct child of <body>, the bar and the rail are named, so they stay
@@ -201,6 +201,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: var(--space-1);
     min-height: 76px;
     padding: var(--space-2) var(--space-1);
@@ -228,8 +229,22 @@
     overflow: hidden;
   }
   .platform-app-icon > :is(img, svg) { width: 20px; height: 20px; }
-  .platform-app-name { max-width: 100%; overflow-wrap: anywhere; }
-  .platform-app-name.link-external::after { color: var(--ink-soft); }
+  .platform-app-name { max-width: 100%; text-wrap: balance; }
+  /* The new-tab mark sits in the tile's corner, not after the name, so a
+     two-word name wraps cleanly and every tile marks the same spot. */
+  .platform-app { position: relative; }
+  .platform-app::after {
+    content: '';
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-end: var(--space-2);
+    width: 12px;
+    height: 12px;
+    background: var(--ink-soft);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M10 14 21 3'/%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M10 14 21 3'/%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .platform-app:dir(rtl)::after { scale: -1 1; }
 
   /* ── The collapse toggle says what it does while there's room ───────── */
   .platform-toggle-label { display: none; }
@@ -267,6 +282,7 @@
   }
   @media (forced-colors: active) {
     .platform-app:focus-visible, .platform-page-button:focus-visible { outline-color: CanvasText; }
+    .platform-app::after { forced-color-adjust: none; background: LinkText; }
     .platform-shell .app-sidebar[popover]:popover-open { border-bottom-color: CanvasText; }
   }
   @media (prefers-reduced-motion: reduce) {
