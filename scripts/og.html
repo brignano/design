@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- The design.brignano.io share image (1200x630). Render: node scripts/make-og.mjs
+     (writes og.png at the repo root; the output is committed). Issue 230. -->
+<html lang="en" class="tier-marketing">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../previews/_fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  :root { color-scheme: light; }
+  html, body { margin: 0; width: 1200px; height: 630px; background: var(--paper, var(--surface)); color: var(--ink); font-family: var(--sans); }
+  .wrap { box-sizing: border-box; height: 100%; padding: 88px 96px; display: flex; flex-direction: column; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 20px; font-size: 40px; font-weight: 600; letter-spacing: -.02em; }
+  .brand img { width: 72px; height: 72px; }
+  h1 { font-size: 92px; line-height: 1; letter-spacing: -.045em; font-weight: 800; margin: 0 0 24px; }
+  p { font-size: 34px; line-height: 1.35; color: var(--ink-soft); margin: 0; max-width: 940px; }
+  .themes { display: flex; gap: 16px; }
+  .themes span { width: 64px; height: 16px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="../logo/tile.svg" alt="">design</div>
+  <div>
+    <h1>brignano design</h1>
+    <p>The design system behind everything I build. One set of parts, five product themes, light and dark.</p>
+  </div>
+  <div class="themes" aria-hidden="true">
+    <span style="background: var(--mark)"></span>
+    <span style="background: var(--ink)"></span>
+    <span style="background: var(--mark-teal)"></span>
+    <span style="background: var(--mark-magenta)"></span>
+    <span style="background: var(--mark-violet)"></span>
+  </div>
+</div>
+</body>
+</html>

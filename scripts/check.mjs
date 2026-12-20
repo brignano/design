@@ -52,6 +52,9 @@
 //      a contrast floor in either scheme,
 //      sets a name :root doesn't define, lets a wash drift from the colour it
 //      mixes, or uses one hue for both "you can act on this" and "settled".
+//  19. index.html shows a version other than the newest releases/v*.md, or
+//      sitemap.xml doesn't list exactly the home page and every preview
+//      (issues 230, 231).
 //
 // No dependencies on purpose: the package has none, and a check that needs an
 // install is a check that stops being run.
@@ -793,6 +796,18 @@ try {
       fail(`${file} is not what scripts/build.mjs makes from tokens/; edit the JSON and run \`npm run build\``);
 } catch (e) {
   fail(`build: ${e.message}`);
+}
+
+// ── 19. The landing page's version and the sitemap stay current ─────────────
+{
+  const cmp = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
+  const newest = readdirSync(new URL('releases/', root)).map((f) => f.match(/^v(\d+\.\d+\.\d+)\.md$/)?.[1]).filter(Boolean).sort(cmp).at(-1);
+  const shown = [...read('index.html').matchAll(/>v(\d+\.\d+\.\d+)</g)].map((m) => m[1]);
+  if (!shown.length) fail('index.html: no version badge found');
+  for (const v of shown) if (v !== newest) fail(`index.html shows v${v}; the newest release is v${newest}`);
+  const want = ['https://design.brignano.io/', ...readdirSync(new URL('previews/', root)).filter((f) => f.endsWith('.html')).sort().map((f) => `https://design.brignano.io/previews/${f}`)];
+  const have = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (want.join('\n') !== have.join('\n')) fail('sitemap.xml does not list exactly the home page and every preview, in file order');
 }
 
 if (failures.length) {

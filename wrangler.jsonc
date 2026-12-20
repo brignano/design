@@ -20,7 +20,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "design",
   "compatibility_date": "2026-10-01",
-  "assets": { "directory": "." },
+  "assets": { "directory": ".", "not_found_handling": "404-page" },
   "routes": [{ "pattern": "design.brignano.io", "custom_domain": true }],
   "workers_dev": true,
   "preview_urls": true,

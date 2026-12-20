@@ -1,0 +1,10 @@
+{
+  "name": "brignano design",
+  "short_name": "design",
+  "start_url": "/",
+  "display": "browser",
+  "icons": [
+    { "src": "/logo/tile-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/logo/tile-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
