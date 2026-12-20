@@ -235,10 +235,16 @@ export function exceptionsIn(text) {
   return out;
 }
 
-// 'open' | 'closed'; throws when it can't tell. No token: the issues are public.
-export async function githubIssueState(repo, number) {
+// 'open' | 'closed'; throws when it can't tell. The issues are public, but an
+// unauthenticated lookup shares 60 calls an hour per IP, which shared CI runners
+// use up (a 403 then lets an expired exception pass). So GITHUB_TOKEN or GH_TOKEN
+// is sent when set.
+export async function githubIssueState(repo, number, env = process.env) {
+  const headers = { accept: 'application/vnd.github+json', 'user-agent': 'brignano-design-audit' };
+  const token = env.GITHUB_TOKEN || env.GH_TOKEN;
+  if (token) headers.authorization = `Bearer ${token}`;
   const res = await fetch(`https://api.github.com/repos/${repo}/issues/${number}`, {
-    headers: { accept: 'application/vnd.github+json', 'user-agent': 'brignano-design-audit' },
+    headers,
     signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error(`GitHub answered ${res.status}`);

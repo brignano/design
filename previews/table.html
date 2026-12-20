@@ -94,6 +94,37 @@
   </section>
 
   <section>
+    <h2>Stacked rows on phones</h2>
+    <p>For a table of sentences, add <code>.table-stack</code> and a <code>data-label</code> on every cell after the first, matching its column header. Below 48rem each row becomes a block: the first cell is its title, the others read "label: value". Above that it is the normal table. Keep plain <code>.table</code> for numbers, where scrolling keeps columns comparable.</p>
+    <div class="pair">
+      <div class="panel light"><span class="panel-label">Light</span>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="What it covers">
+        <table class="table table-stack">
+          <thead><tr><th scope="col">Vendor</th><th scope="col">What we keep</th><th scope="col">During an outage</th><th scope="col">When</th></tr></thead>
+          <tbody>
+            <tr><td>Terraform state</td><td data-label="What we keep">Kept in step every 15 minutes</td><td data-label="During an outage">Reads and writes during an outage</td><td data-label="When">First version</td></tr>
+            <tr><td>Container images</td><td data-label="What we keep">Mirrors the tags your deploys use</td><td data-label="During an outage">Pulls keep working</td><td data-label="When">Next</td></tr>
+            <tr><td>Package registry</td><td data-label="What we keep">Caches what your builds fetched</td><td data-label="During an outage">Installs from the cache</td><td data-label="When">Later</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+      <div class="panel dark"><span class="panel-label">Dark</span>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="What it covers">
+        <table class="table table-stack">
+          <thead><tr><th scope="col">Vendor</th><th scope="col">What we keep</th><th scope="col">During an outage</th><th scope="col">When</th></tr></thead>
+          <tbody>
+            <tr><td>Terraform state</td><td data-label="What we keep">Kept in step every 15 minutes</td><td data-label="During an outage">Reads and writes during an outage</td><td data-label="When">First version</td></tr>
+            <tr><td>Container images</td><td data-label="What we keep">Mirrors the tags your deploys use</td><td data-label="During an outage">Pulls keep working</td><td data-label="When">Next</td></tr>
+            <tr><td>Package registry</td><td data-label="What we keep">Caches what your builds fetched</td><td data-label="During an outage">Installs from the cache</td><td data-label="When">Later</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <h2>Marketing tier</h2>
     <p>Under <code>.tier-marketing</code> the table reads at body size with roomier cells. Same markup.</p>
     <div class="pair tier-marketing">
@@ -124,7 +155,7 @@
 
   <section data-doc="usage">
     <h2>Use it</h2>
-<pre tabindex="0">&lt;div class="table-wrap"&gt;
+<pre tabindex="0">&lt;div class="table-wrap" tabindex="0" role="region" aria-label="Containers"&gt;
   &lt;table class="table"&gt;
     &lt;caption&gt;Containers on the homelab&lt;/caption&gt;
     &lt;thead&gt;&lt;tr&gt;
@@ -158,6 +189,8 @@
   <section data-doc="a11y">
     <h2>Accessibility</h2>
     <ul>
+      <li><code>.table-stack</code> hides the header row visually only, so screen readers still announce headers. Some browsers drop table semantics when cells are restyled as blocks; add <code>role="table"</code>, <code>row</code>, <code>columnheader</code> and <code>cell</code> if that matters for your page.</li>
+      <li>A table that can scroll sideways needs <code>tabindex="0" role="region" aria-label="…"</code> on its <code>.table-wrap</code>, so a keyboard can reach and scroll it (axe: <code>scrollable-region-focusable</code>).</li>
       <li>Every header cell is a <code>&lt;th scope="col"&gt;</code>; a row header is <code>&lt;th scope="row"&gt;</code>.</li>
       <li>Give the table a <code>&lt;caption&gt;</code>, or <code>aria-label</code> when a visible heading already names it.</li>
       <li>Sortable: <code>aria-sort</code> goes on the <code>&lt;th&gt;</code> (<code>ascending</code>, <code>descending</code>, or <code>none</code>), and the control inside is a real <code>&lt;button&gt;</code>. Your script sorts the rows and updates <code>aria-sort</code>; the arrows follow it.</li>

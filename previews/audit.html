@@ -54,7 +54,10 @@ src/card.css:15:3  warning  spacing        padding 12px is not a token (use var(
   <section data-doc="a11y">
     <h2>In CI</h2>
     <p>Add one step to the app's workflow. <code>--json</code> gives <code>findings</code>, <code>exceptions</code>, <code>warnings</code> and a <code>summary</code> with <code>errors</code>, <code>warnings</code> and <code>openExceptions</code>.</p>
-<pre tabindex="0"><code>- run: npx @brignano/design audit src</code></pre>
+<pre tabindex="0"><code>- run: npx @brignano/design audit src
+  env:
+    GITHUB_TOKEN: ${{ github.token }}</code></pre>
+    <p>The token is only for looking up exception issues. Without it, GitHub allows 60 lookups an hour per address, shared runners use those up, and an expired exception can pass. <code>GH_TOKEN</code> works too.</p>
     <p>The audit reads names from the version of the package it runs from, so pin <code>@brignano/design</code> in the app like any dependency.</p>
   </section>
 </div>
