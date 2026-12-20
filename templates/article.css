@@ -72,7 +72,7 @@
     transition: background-color var(--duration-fast) var(--ease);
   }
   .article-pager > a[rel~='next'] { text-align: right; grid-column: -2; }
-  .article-pager > a:hover { background: var(--surface-hover); }
+  @media (hover: hover) { .article-pager > a:hover { background: var(--surface-hover); } }
   .article-pager > a:focus-visible { outline: 2px solid var(--action-ink); outline-offset: 2px; }
   .article-pager-label { font-size: var(--text-sm); font-weight: var(--weight-regular); color: var(--ink-soft); }
   @container article (min-width: 36rem) {
@@ -116,7 +116,7 @@
     text-decoration: none;
     border-radius: var(--radius-sm);
   }
-  .article-nav a:hover, .article-toc a:hover { color: var(--ink); background: var(--surface-hover); }
+  @media (hover: hover) { .article-nav a:hover, .article-toc a:hover { color: var(--ink); background: var(--surface-hover); } }
   .article-nav a:focus-visible, .article-toc a:focus-visible { outline: 2px solid var(--action-ink); outline-offset: -2px; }
   .article-nav a[aria-current='page'] { color: var(--ink); font-weight: var(--weight-semibold); box-shadow: inset 2px 0 0 var(--action-ink); }
   .article-toc a[aria-current] { color: var(--ink); font-weight: var(--weight-semibold); }
