@@ -191,6 +191,15 @@ The part that makes an interface feel built rather than styled.
   somewhere else".
 - Hover and pressed surfaces on neutral elements come from `--surface-hover` and
   `--surface-active`, not from opacity tricks.
+- **Hover is for a mouse; press is for everyone** (#247). Touch browsers keep
+  `:hover` on the last thing tapped, so every hover fill in `components.css`
+  sits under `@media (hover: hover)` and a tapped button doesn't stay lit.
+  `:active` is not gated: on touch, the press colour is the feedback, and
+  `.btn` drops iOS's grey tap box (`-webkit-tap-highlight-color: transparent`)
+  so it is the only one. iOS Safari shows `:active` only when the page has a
+  touch listener, so add `ontouchstart=""` to `<body>` (or any `touchstart`
+  listener). A button's colour animates only while it is hovered or pressed,
+  never on a page load or a theme switch.
 - A control's own edge — an input, a secondary button — is `--line-control`
   (≥ 3:1). `--line-strong` is a divider, too faint to tell you a control is there.
 - Checkboxes and radios in a `.choice` row are drawn from tokens
@@ -465,6 +474,14 @@ Non-negotiable in both themes:
 - Touch targets ≥ 44px on coarse pointers, with a `.touch-hit` opt-out for controls
   whose shape is meaningful (a 22px circular checkbox forced to 44px becomes an
   oval — it expands its hit area instead).
+- **Pinch zoom always works; nothing else zooms the page** (#251). Never set
+  `user-scalable=no` or `maximum-scale` in the viewport meta. `components.css`
+  sets `touch-action: manipulation` on everything at zero specificity, so a
+  double tap doesn't zoom (a map or drawing surface sets its own
+  `touch-action`), and on coarse pointers every text-like input, textarea and
+  select is at least 16px, so iPhone Safari doesn't zoom into a focused
+  field. A site's own `font` or `font-size` on an input must stay at 1rem or
+  more on coarse pointers, or it brings the zoom back.
 - Every state carries an icon and a word.
 - Measured ratios sit next to their values in `tokens.css`, and `npm run check`
   (run in CI on every pull request) fails if any floor above is missed, if a colour

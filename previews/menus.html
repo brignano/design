@@ -17,6 +17,9 @@
   /* Preview only: closed copies shown in the flow, as if open. */
   .specimens { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: flex-start; }
   .specimens > .popover { display: block; position: static; inset: auto; opacity: 1; transform: none; }
+  /* Preview only: a bare search box, no font-size of its own, so the size
+     on a touch screen is the one components.css gives it (16px, issue 251). */
+  .menu-search { box-sizing: border-box; width: 100%; margin-bottom: var(--space-2); padding: 6px 10px; border: 1px solid var(--line-control); border-radius: var(--radius-control); background: var(--card); color: var(--ink); font-family: inherit; }
 </style>
 </head>
 <body>
@@ -67,6 +70,14 @@
           <label class="choice"><input type="checkbox"> Saved places</label>
         </form>
         </div>
+        <div class="popover" popover>
+        <div class="menu" role="group" aria-label="Move to">
+          <label class="visually-hidden" for="ls-search">Find a trip</label>
+          <input class="menu-search" id="ls-search" type="search" placeholder="Find a trip">
+          <button type="button" class="menu-item">Banff 2026</button>
+          <button type="button" class="menu-item">Tokyo 2027</button>
+        </div>
+        </div>
       </div>
     </div>
   </div>
@@ -113,6 +124,14 @@
           <label class="choice"><input type="checkbox" checked> Activities</label>
           <label class="choice"><input type="checkbox"> Saved places</label>
         </form>
+        </div>
+        <div class="popover" popover>
+        <div class="menu" role="group" aria-label="Move to">
+          <label class="visually-hidden" for="ds-search">Find a trip</label>
+          <input class="menu-search" id="ds-search" type="search" placeholder="Find a trip">
+          <button type="button" class="menu-item">Banff 2026</button>
+          <button type="button" class="menu-item">Tokyo 2027</button>
+        </div>
         </div>
       </div>
     </div>
@@ -166,6 +185,7 @@
   <section>
     <h2>Other content</h2>
     <p>A popover can hold anything short, like the map layers above. Give it <code>role="group"</code> and <code>aria-labelledby</code> pointing at its heading. Anything longer, or that needs a Save button, is a dialog.</p>
+    <p>A search box in a menu needs no size of its own: on a touch screen <code>components.css</code> makes every text field at least 16px, so iPhone Safari doesn't zoom in when it's focused (DESIGN.md §10). If your own CSS sets a <code>font</code> or <code>font-size</code> on it, keep it at 1rem or more on touch.</p>
   </section>
 
   <section>

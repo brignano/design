@@ -26,7 +26,9 @@
 //      specimen once per product theme, side by side, so a part can be
 //      compared across products and pointed at. The site itself stays in
 //      the house look; each product's whole look has its own page
-//      (theme-<product>.html).
+//      (theme-<product>.html);
+//  10. a touchstart listener, so iOS Safari shows a button's :active press
+//      colour on a tap (DESIGN.md §4, #247).
 //
 // index.html (marked by [data-site-toggle]) writes its own top bar and
 // sidebar in the same classes; this script adds the mode control,
@@ -40,6 +42,8 @@
 // listener a page adds to document or window can pass
 // { signal: window.dsPage.signal }, which is aborted when the page is left.
 (() => {
+  document.addEventListener('touchstart', () => {}, { passive: true });
+
   const PAGES = [
     ['color.html', 'Colour', 'foundations'],
     ['type.html', 'Type', 'foundations'],
