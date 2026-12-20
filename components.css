@@ -2453,7 +2453,7 @@
      solid (ADR-0022). Put .cursor-blink on the inlined logo's cursor path, or
      on a .stamp. Opacity only, and none under reduced motion. */
   @media (prefers-reduced-motion: no-preference) {
-    .cursor-blink:not(.stamp),
+    .cursor-blink:not(.stamp, .caret),
     .stamp.cursor-blink::after,
     .caret.cursor-blink::after { animation: cursor-blink 1.06s steps(1, end) 3; }
   }
