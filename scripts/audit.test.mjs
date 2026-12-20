@@ -7,7 +7,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { audit, formatText, tokenNames } from './audit.mjs';
+import { audit, formatText, githubIssueState, tokenNames } from './audit.mjs';
 
 const names = tokenNames();
 const lookupOf = (table) => async (repo, n) => {
@@ -145,4 +145,16 @@ test('text output names file:line and counts exceptions', async () => {
   const text = formatText(r);
   assert.match(text, /^a\.css:2:\d+ {2}error {2}colour/);
   assert.match(text, /1 error, 0 warnings, 0 open exceptions/);
+});
+
+test('githubIssueState sends GITHUB_TOKEN or GH_TOKEN when set, nothing otherwise', async () => {
+  const real = globalThis.fetch;
+  const seen = [];
+  globalThis.fetch = async (_url, init) => { seen.push(init.headers.authorization); return { ok: true, json: async () => ({ state: 'closed' }) }; };
+  try {
+    assert.equal(await githubIssueState('o/r', 1, { GITHUB_TOKEN: 'a' }), 'closed');
+    await githubIssueState('o/r', 1, { GH_TOKEN: 'b' });
+    await githubIssueState('o/r', 1, {});
+  } finally { globalThis.fetch = real; }
+  assert.deepEqual(seen, ['Bearer a', 'Bearer b', undefined]);
 });
