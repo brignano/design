@@ -129,7 +129,7 @@
     }
     .article-docs-layout > .article { margin-top: 0; }
     @supports selector(::details-content) {
-      .article-docs-layout > .article-nav { align-self: start; position: sticky; top: var(--space-5); border: 0; }
+      .article-docs-layout > .article-nav { align-self: start; position: sticky; top: calc(var(--site-header-h, 0px) + var(--space-5)); border: 0; }
       .article-docs-layout > .article-nav > summary { display: none; }
       .article-docs-layout > .article-nav::details-content { content-visibility: visible; }
       .article-docs-layout > .article-nav > :not(summary) { padding: 0; }
@@ -141,7 +141,7 @@
       grid-template-areas: 'nav main toc';
     }
     @supports selector(::details-content) {
-      .article-docs-layout > .article-toc { align-self: start; position: sticky; top: var(--space-5); border: 0; }
+      .article-docs-layout > .article-toc { align-self: start; position: sticky; top: calc(var(--site-header-h, 0px) + var(--space-5)); border: 0; }
       .article-docs-layout > .article-toc > summary { display: none; }
       .article-docs-layout > .article-toc > nav::before {
         content: attr(aria-label);
