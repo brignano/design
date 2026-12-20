@@ -837,6 +837,7 @@
     --site-header-h: 57px;
     scroll-padding-top: calc(var(--site-header-h) + var(--space-4));
   }
+  html.tier-marketing:has(.site-header),
   html:has(.site-header.tier-marketing, .tier-marketing .site-header) { --site-header-h: 73px; }
 
   .site-brand {
