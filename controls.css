@@ -1661,8 +1661,12 @@
    <div class="table-wrap"><table class="table">…</table></div>
    Numbers right-aligned with .num; sortable headers carry aria-sort and a
    <button>; .table-sticky pins the header inside a scrolling .table-wrap.
-   On a phone the table scrolls sideways inside .table-wrap; rows are never
-   stacked into cards, so columns stay comparable. No zebra stripes. */
+   On a phone the table scrolls sideways inside .table-wrap, so columns stay
+   comparable (right for numbers). A table of sentences opts in to
+   .table-stack instead: below 48rem (the article template's single column)
+   each row becomes a block, its first cell the title and each other cell a
+   "label: value" line, the label from the cell's data-label. No zebra
+   stripes. */
 @layer brignano.components {
   .table-wrap {
     overflow-x: auto;
@@ -1738,6 +1742,25 @@
      max-height and scrolls vertically itself. Without one, it scrolls away
      with the page. */
   .table-sticky thead th { position: sticky; top: 0; z-index: var(--z-raised); background: var(--card); }
+
+  /* Stacked rows (design issue 234). Opt-in: plain .table keeps scrolling.
+     Labels come from data-label on each cell, so no script. */
+  @media (width < 48rem) {
+    .table-stack thead {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip-path: inset(50%); white-space: nowrap;
+    }
+    .table-stack, .table-stack tbody, .table-stack tr, .table-stack tbody > tr > * { display: block; }
+    .table-stack tr { padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+    .table-stack tbody tr:hover { background: none; }
+    .table-stack tbody > tr > * { padding: var(--space-1) 0; border: 0; text-align: left; white-space: normal; }
+    .table-stack tbody > tr > :first-child { font-weight: var(--weight-semibold); color: var(--ink); }
+    .table-stack tbody > tr > :not(:first-child)[data-label]::before {
+      content: attr(data-label) ': ';
+      font-weight: var(--weight-semibold);
+      color: var(--ink-soft);
+    }
+  }
 
   .tier-marketing .table { font-size: var(--text-base); }
   .tier-marketing .table th,
