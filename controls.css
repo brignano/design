@@ -829,6 +829,16 @@
     min-height: 56px;
   }
   .tier-marketing .site-header-inner { min-height: 72px; gap: var(--space-5); }
+  /* --site-header-h: the sticky header's height (min-height plus its 1px
+     border), set on the page only when it has one, so in-page jumps and other
+     sticky things can clear it with no page CSS (design issue 233). Unset means no header:
+     read it as var(--site-header-h, 0px). */
+  html:has(.site-header) {
+    --site-header-h: 57px;
+    scroll-padding-top: calc(var(--site-header-h) + var(--space-4));
+  }
+  html.tier-marketing:has(.site-header),
+  html:has(.site-header.tier-marketing, .tier-marketing .site-header) { --site-header-h: 73px; }
 
   .site-brand {
     display: inline-flex;
