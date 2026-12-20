@@ -1658,8 +1658,10 @@
 }
 
 /* ── Table (#61) ───────────────────────────────────────────────────────────
-   <div class="table-wrap"><table class="table">…</table></div>
-   Numbers right-aligned with .num; sortable headers carry aria-sort and a
+   <div class="table-wrap" tabindex="0" role="region" aria-label="…">
+     <table class="table">…</table></div>
+   The tabindex, role and label let a keyboard reach a table that scrolls
+   (axe: scrollable-region-focusable). Numbers right-aligned with .num; sortable headers carry aria-sort and a
    <button>; .table-sticky pins the header inside a scrolling .table-wrap.
    On a phone the table scrolls sideways inside .table-wrap; rows are never
    stacked into cards, so columns stay comparable. No zebra stripes. */
@@ -2252,9 +2254,9 @@
     .prose .anchor { display: inline-block; min-width: 44px; padding: 12px; margin: -12px -12px -12px calc(var(--space-2) - 12px); text-align: left; }
   }
 
-  .prose a:not(.anchor) { color: var(--action-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  .prose a:not(.anchor):hover { color: var(--action-ink-hover); text-decoration-thickness: 2px; }
-  .prose a:not(.anchor):focus-visible { outline: 2px solid var(--action-ink); outline-offset: 2px; border-radius: 2px; }
+  .prose a:not(.anchor, .btn) { color: var(--action-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .prose a:not(.anchor, .btn):hover { color: var(--action-ink-hover); text-decoration-thickness: 2px; }
+  .prose a:not(.anchor, .btn):focus-visible { outline: 2px solid var(--action-ink); outline-offset: 2px; border-radius: 2px; }
   .prose strong { font-weight: var(--weight-semibold); }
 
   .prose :where(ul, ol) { padding-left: var(--space-5); }
