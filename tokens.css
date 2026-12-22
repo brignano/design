@@ -303,7 +303,9 @@
      (ADR-0017). Teal, violet and magenta sit away from every state
      hue. Blue, green and brick sit nearer cobalt, forest and rust, so a
      state beside them always carries its word and never uses the mark
-     (ADR-0027). Slate is the neutral one. All ≥ 3:1 on --bg and
+     (ADR-0027). Slate is the neutral one. Lime is Homelab's
+     theme lime in dark; in light it is a deeper step, since the theme's
+     own is 1.24:1 on white (ADR-0029). All ≥ 3:1 on --bg and
      --card in both themes. product-page.css maps one onto --pp-mark via
      data-mark on .pp. */
   --mark-teal: light-dark(#0e7c86, #4cc0cb);
@@ -315,6 +317,7 @@
   --mark-plum: light-dark(#945798, #d599d8);
   --mark-olive: light-dark(#6f771f, #afb965);
   --mark-slate: light-dark(#717178, #b0b0b9);
+  --mark-lime: light-dark(#679301, #bff538);
 
   /* ── A mark as a fill and a ground — product pages only (ADR-0017) ────
      On a product's marketing page, and nowhere else, the mark may fill the
@@ -323,7 +326,7 @@
      --action-ink and --danger-fill beside --danger, the fill is its own step.
 
        -fill          the button, under a white --on-mark label in both themes.
-                      In light it IS the mark (amber is deepened to carry the
+                      In light it IS the mark (amber and lime are deepened to carry the
                       label); in dark it sits at the mark's hue, as light as a
                       white label allows (4.5:1), the method ADR-0015 used
                       for cobalt.
@@ -342,6 +345,7 @@
        plum                  5.15 / 4.58   7.13 / 5.78   8.83 / 7.34
        olive                 4.84 / 4.59   6.68 / 5.77   8.25 / 7.31
        slate                 4.84 / 4.57   6.73 / 5.78   8.25 / 7.27
+       lime                  4.62 / 4.58   6.61 / 5.84   8.32 / 7.34
 
      Use the unprefixed four: `data-mark` points them at a product's, as it
      does --mark-current. With no attribute they are the family amber. */
@@ -385,6 +389,10 @@
   --mark-slate-fill-hover: light-dark(#5b5b63, #65656d);
   --mark-slate-fill-pressed: light-dark(#4e4e55, #56565e);
   --mark-slate-surface: light-dark(#ececef, #19191c);
+  --mark-lime-fill: light-dark(#5c8001, #608000);
+  --mark-lime-fill-hover: light-dark(#486600, #536e00);
+  --mark-lime-fill-pressed: light-dark(#3c5600, #465e00);
+  --mark-lime-surface: light-dark(#e7f1db, #161b0b);
   --on-mark: light-dark(#ffffff, #ffffff);
 
   /* The mark in force here (ADR-0014): the family amber until `data-mark`
@@ -497,6 +505,14 @@
   --mark-fill-hover: var(--mark-slate-fill-hover);
   --mark-fill-pressed: var(--mark-slate-fill-pressed);
   --mark-surface: var(--mark-slate-surface);
+}
+
+[data-mark='lime'] {
+  --mark-current: var(--mark-lime);
+  --mark-fill: var(--mark-lime-fill);
+  --mark-fill-hover: var(--mark-lime-fill-hover);
+  --mark-fill-pressed: var(--mark-lime-fill-pressed);
+  --mark-surface: var(--mark-lime-surface);
 }
 
 :root {
