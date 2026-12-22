@@ -9,3 +9,4 @@
 | [Design v1.0](design-v1.md) | building | #171 | #177–#185, brignano/ai-tools#111 | ADR-0019 |
 | [Select menu](select-menu.md) | accepted | #198 | — | — |
 | [Platform shell](platform-shell.md) | accepted | #226 | brignano/homelab#461 | ADR-0026 |
+| [Image viewer](image-viewer.md) | accepted | #258 | brignano/driftwood#252, brignano/breakeven#51 | ADR-0028 |

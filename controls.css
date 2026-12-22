@@ -2279,6 +2279,105 @@
   .figure > figcaption { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--slate); }
 }
 
+/* ── Image viewer (issue 258, ADR-0028) ────────────────────────────────────────
+   <script type="module">
+     import { zoomable } from '@brignano/design/image-viewer.mjs';
+     zoomable(document.querySelectorAll('.prose img'));
+   </script>
+   A picture too detailed for its column opens full screen, to zoom and move.
+   The script adds .zoomable to the image and the .zoomable-open button after
+   it, and builds the .image-viewer dialog the first time one opens.
+   - The button sits under the picture, never on it: a corner button hid part
+     of a screenshot on a phone.
+   - The stage takes every gesture (touch-action: none), so a pinch zooms the
+     picture and not the page. */
+@layer brignano.components {
+  .zoomable { cursor: zoom-in; }
+  .btn.zoomable-open { display: flex; width: fit-content; margin: var(--space-1) 0 0 auto; }
+
+  .image-viewer {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background-color: var(--bg);
+    color: var(--ink);
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease);
+  }
+  .image-viewer[open] { display: flex; opacity: 1; }
+  html:has(.image-viewer:modal) { overflow: hidden !important; } /* clears itself, even when a site drops the dialog with its page */
+  .image-viewer:focus { outline: none; } /* the window itself; what's in it keeps its ring */
+  @starting-style {
+    .image-viewer:modal { opacity: 0; }
+  }
+  .image-viewer-bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-2) max(var(--space-3), env(safe-area-inset-right)) var(--space-2) max(var(--space-4), env(safe-area-inset-left));
+    border-bottom: 1px solid var(--line);
+    background-color: var(--card);
+  }
+  .image-viewer-title {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+  .image-viewer-level { width: 5ch; text-align: center; font-family: var(--mono); font-size: var(--text-xs); color: var(--ink-soft); }
+  .image-viewer-stage {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+    cursor: zoom-out;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .image-viewer-stage:focus-visible { outline: 2px solid var(--action-ink); outline-offset: -2px; }
+  .image-viewer-stage > img { position: absolute; top: 0; left: 0; max-width: none; cursor: grab; -webkit-touch-callout: none; }
+  .image-viewer-stage[data-moving], .image-viewer-stage[data-moving] > img { cursor: grabbing; }
+  .image-viewer-hint {
+    position: absolute;
+    bottom: max(var(--space-4), env(safe-area-inset-bottom));
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 2 * var(--space-4));
+    margin: 0;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background-color: var(--card);
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+    text-align: center;
+    transform: translateX(-50%);
+    pointer-events: none;
+    transition: opacity var(--duration-fast) var(--ease);
+  }
+  .image-viewer-hint[data-done] { opacity: 0; }
+
+  @media (max-width: 40rem) {
+    .image-viewer-level { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .image-viewer, .image-viewer-hint { transition: none; }
+  }
+}
+
 /* ── Prose (#67) ──────────────────────────────────────────────────────────
    <article class="prose">…plain HTML from Markdown…</article>
    Long-form text: blog posts, docs, legal pages. Styles the bare elements
@@ -2504,7 +2603,7 @@
 @layer brignano.components {
   @media print {
     .site-header { position: static; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-    .skip-link, .site-menu-button, .toast-region, .tooltip, .popover, .sheet, .msg-close, .dialog-close,
+    .skip-link, .zoomable-open, .site-menu-button, .toast-region, .tooltip, .popover, .sheet, .msg-close, .dialog-close,
     .code-block-copy, .tag-remove, .pagination, .load-more { display: none; }
     .card, .stat, .msg, .code-block, .table-wrap, .dialog { box-shadow: none; }
     .card, .stat, .msg, .figure, .blockquote, .kv > div, .table tr { break-inside: avoid; }

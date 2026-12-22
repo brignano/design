@@ -27,7 +27,7 @@
    - Save per section. A section of fields is a <form> with its own save
      bar. Its buttons are `hidden` until something in the form changes, and
      its note is an always-rendered, empty role="status". Your script (design
-     ships no JS) does the rest, as previews/settings.html shows: on the
+     ships no JS for this) does the rest, as previews/settings.html shows: on the
      first `input`, write "Unsaved changes" and unhide the buttons; after a
      save, copy each value into its default (defaultValue, defaultChecked,
      defaultSelected) so Discard can't undo the save; before hiding the
