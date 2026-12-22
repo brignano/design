@@ -305,7 +305,7 @@
      state beside them always carries its word and never uses the mark
      (ADR-0027). Slate is the neutral one. Lime is Homelab's
      theme lime in dark; in light it is a deeper step, since the theme's
-     own is 1.24:1 on white (ADR-0029). All ≥ 3:1 on --bg and
+     own is 1.29:1 on white (ADR-0029). All ≥ 3:1 on --bg and
      --card in both themes. product-page.css maps one onto --pp-mark via
      data-mark on .pp. */
   --mark-teal: light-dark(#0e7c86, #4cc0cb);

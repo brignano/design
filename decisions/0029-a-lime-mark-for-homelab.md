@@ -12,7 +12,7 @@ the pages.
 ## Decision
 
 - `lime` is Homelab's mark, a full family like the others.
-- In dark it is the theme's own lime. In light that is 1.24:1 on white, so the
+- In dark it is the theme's own lime. In light that is 1.29:1 on white, so the
   mark is a deeper step of the same hue that clears 3:1 on every kit's page.
 - Its fills are deepened in both themes to carry a white label, as amber's are.
 - A product with a theme has a mark in its theme's hue.
