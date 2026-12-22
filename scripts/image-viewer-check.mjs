@@ -92,6 +92,12 @@ try {
     assert.ok(!(await viewer.isVisible()), 'Esc closes it');
     assert.ok(await enlarge.evaluate((el) => el === document.activeElement), 'focus goes back to the button');
 
+    // A double click on the page's picture opens it once, wherever the second half lands.
+    const spot = await img.boundingBox();
+    await page.mouse.dblclick(spot.x + 40, spot.y + 8);
+    assert.ok(await viewer.isVisible(), 'a double click on the page leaves it open');
+    await page.keyboard.press('Escape');
+
     // Links: one to the picture's own file opens the viewer, any other is left alone.
     const links = await page.evaluate(async () => {
       const { zoomable } = await import('/image-viewer.mjs');

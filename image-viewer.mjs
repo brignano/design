@@ -87,6 +87,7 @@ function build() {
     used();
   });
   let scrolling = '';
+  let opened = 0;
   dialog.addEventListener('close', () => { document.documentElement.style.overflow = scrolling; });
   addEventListener('resize', () => { if (dialog.open) zoomTo(k); });
 
@@ -148,7 +149,11 @@ function build() {
     if (!fingers.delete(e.pointerId) || fingers.size) return;
     stage.removeAttribute('data-moving');
     if (moved || e.type === 'pointercancel') return;
-    if (!onPicture) { dialog.close(); return; }
+    if (!onPicture) {
+      // Not the second half of a double click on the page's picture.
+      if (e.timeStamp - opened > 350) dialog.close();
+      return;
+    }
     // A double click or double tap zooms in there, or back to the whole picture.
     const [px, py] = start;
     if (e.timeStamp - last.t < 350 && Math.hypot(px - last.x, py - last.y) < 30) {
@@ -172,6 +177,7 @@ function build() {
     fingers.clear();
     scrolling = document.documentElement.style.overflow;
     dialog.showModal();
+    opened = performance.now();
     document.documentElement.style.overflow = 'hidden';
     dialog.focus({ preventScroll: true }); // not a button: the keys work from here, with no ring on a mouse press
     const whole = fitScale();
