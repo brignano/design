@@ -69,6 +69,7 @@
     ['toasts.html', 'Toast', 'feedback'],
     ['loading.html', 'Loading and empty states', 'feedback'],
     ['dialogs.html', 'Dialog and sheet', 'overlays'],
+    ['image-viewer.html', 'Image viewer', 'overlays'],
     ['menus.html', 'Popover and menu', 'overlays'],
     ['tooltips.html', 'Tooltip', 'overlays'],
     ['table.html', 'Table', 'data'],

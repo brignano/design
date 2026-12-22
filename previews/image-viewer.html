@@ -1,0 +1,131 @@
+<!-- @dsCard group="Components" -->
+<!doctype html>
+<html lang="en" data-status="beta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image viewer</title>
+<script src="_site.js"></script>
+<link rel="stylesheet" href="_preview.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="_docs.css">
+<style>
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .panel.light, .panel.dark { background: var(--bg); }
+  .name { font-family: var(--mono); font-size: var(--text-xs); color: var(--ink-soft); margin: 0; }
+  /* Preview only: the open specimens sit in the flow instead of over the page. */
+  .panel .image-viewer { position: static; height: 20rem; border: 1px solid var(--line); }
+  .panel .image-viewer-stage > img { top: 48px; left: 16px; }
+</style>
+</head>
+<body>
+<h1>Image viewer</h1>
+<p class="sub">A picture too detailed for its column opens full screen. Scroll or pinch to zoom, drag to move, Esc or a press outside the picture to close. Press the picture below to try it.</p>
+<div class="pair">
+  <div class="panel light"><span class="panel-label">Light</span>
+    <div class="stack gap-5">
+      <figure class="figure">
+        <img data-zoom src="_image-viewer-demo.svg" alt="A sample request path: Internet, CDN, load balancer, storefront, orders API, orders queue, worker and database, joined by arrows" width="2300" height="320">
+        <figcaption>One request, end to end</figcaption>
+      </figure>
+      <p class="name">The viewer, shown open in place (the real one fills the screen)</p>
+      <dialog class="image-viewer" data-compare aria-labelledby="l-t" open>
+        <div class="image-viewer-bar">
+          <p class="image-viewer-title" id="l-t">One request, end to end</p>
+          <button type="button" class="btn btn-ghost btn-icon" aria-label="Zoom out"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <span class="image-viewer-level">50%</span>
+          <button type="button" class="btn btn-ghost btn-icon" aria-label="Zoom in"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+          <button type="button" class="btn btn-ghost">Fit</button>
+          <button type="button" class="btn btn-ghost btn-icon" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+        <div class="image-viewer-stage"><img src="_image-viewer-demo.svg" alt="A sample request path: Internet, CDN, load balancer, storefront, orders API, orders queue, worker and database, joined by arrows" width="1150" height="160"><p class="image-viewer-hint">Scroll or pinch to zoom, drag to move</p></div>
+      </dialog>
+    </div>
+  </div>
+  <div class="panel dark"><span class="panel-label">Dark</span>
+    <div class="stack gap-5">
+      <figure class="figure">
+        <img data-zoom src="_image-viewer-demo.svg" alt="A sample request path: Internet, CDN, load balancer, storefront, orders API, orders queue, worker and database, joined by arrows" width="2300" height="320">
+        <figcaption>One request, end to end</figcaption>
+      </figure>
+      <p class="name">The viewer, shown open in place (the real one fills the screen)</p>
+      <dialog class="image-viewer" aria-labelledby="d-t" open>
+        <div class="image-viewer-bar">
+          <p class="image-viewer-title" id="d-t">One request, end to end</p>
+          <button type="button" class="btn btn-ghost btn-icon" aria-label="Zoom out"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <span class="image-viewer-level">50%</span>
+          <button type="button" class="btn btn-ghost btn-icon" aria-label="Zoom in"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+          <button type="button" class="btn btn-ghost">Fit</button>
+          <button type="button" class="btn btn-ghost btn-icon" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+        <div class="image-viewer-stage"><img src="_image-viewer-demo.svg" alt="A sample request path: Internet, CDN, load balancer, storefront, orders API, orders queue, worker and database, joined by arrows" width="1150" height="160"><p class="image-viewer-hint">Scroll or pinch to zoom, drag to move</p></div>
+      </dialog>
+    </div>
+  </div>
+</div>
+
+<div class="docs">
+  <section data-doc="usage">
+    <h2>Use it</h2>
+<pre tabindex="0"><code>&lt;figure class="figure"&gt;
+  &lt;img src="flow.svg" alt="…"&gt;
+  &lt;figcaption&gt;One request, end to end&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;script type="module"&gt;
+  import { zoomable } from '/design/image-viewer.mjs';
+  zoomable(document.querySelectorAll('.prose img'));
+&lt;/script&gt;</code></pre>
+    <p>The script turns the image into this, so don't write it by hand:</p>
+<pre tabindex="0"><code>&lt;img class="zoomable" src="flow.svg" alt="…"&gt;
+&lt;button type="button" class="btn btn-ghost btn-sm zoomable-open" aria-label="Enlarge: One request, end to end"&gt;…&lt;/button&gt;</code></pre>
+    <p>With a bundler, import <code>@brignano/design/image-viewer.mjs</code>. Without one, copy <code>image-viewer.mjs</code> beside <code>components.css</code> and take both from the same release.</p>
+  </section>
+
+  <div class="two">
+    <section data-doc="use-when">
+      <h2>Use when</h2>
+      <ul>
+        <li>A diagram or a screenshot has text that can't be read at the width it's shown.</li>
+        <li>It's in a docs page, a post or a product page, and the reader should stay on that page.</li>
+      </ul>
+    </section>
+    <section data-doc="dont-use">
+      <h2>Don't use when</h2>
+      <ul>
+        <li>A different drawing would be readable in place. Redraw a wide diagram top to bottom first; the viewer is for what's left.</li>
+        <li>The picture is decoration, a logo or an avatar.</li>
+        <li>The image is a link to somewhere else. The script leaves it alone.</li>
+        <li>People need to select parts of a diagram. That's an app's own canvas, not a picture.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section>
+    <h2>Behaviour</h2>
+    <ul>
+      <li>The script adds <code>.zoomable</code> to the image and an Enlarge button (<code>.zoomable-open</code>) under it, never on it. Without script the page is unchanged.</li>
+      <li>The name in the bar is <code>data-zoom-title</code>, then the figure's caption, then the alt text.</li>
+      <li>The whole picture shows first. When that would be under 40% of its own size, as a wide diagram is on a phone, it opens at 80% where it was pressed, with Fit one press away.</li>
+      <li>Double click or double tap zooms in at that point, and again shows the whole picture. Zoom stops at three times the picture's own size.</li>
+      <li>A link that opens the picture's own file opens the viewer instead. ⌘ or Ctrl with a click still opens the file in a new tab.</li>
+      <li><code>openImage(img, { title })</code> opens one image from your own button.</li>
+    </ul>
+  </section>
+
+  <section data-doc="a11y">
+    <h2>Accessibility</h2>
+    <ul>
+      <li>Keyboard: Tab to Enlarge and press Enter. In the viewer, the arrow keys move the picture, + and - zoom, 0 fits it, and Esc closes it. Focus goes back to the button.</li>
+      <li>It's a native modal <code>&lt;dialog&gt;</code> named by its title, and the picture keeps its <code>alt</code>. Write the alt so nobody needs to zoom to know what the picture says.</li>
+      <li>Every gesture has a button, so nobody has to pinch or drag to zoom.</li>
+      <li>Buttons are 44px on a touch screen. The fade is off with reduced motion.</li>
+    </ul>
+  </section>
+</div>
+<script type="module">
+  import { zoomable } from '../image-viewer.mjs';
+  zoomable(document.querySelectorAll('img[data-zoom]'));
+</script>
+</body>
+</html>

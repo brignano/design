@@ -1045,7 +1045,8 @@ the layout primitives whose names Tailwind already uses (§11).
 - **Native first.** `<dialog>`, the `popover` attribute, `<details>` and CSS
   anchor positioning before any script. Where a component needs JS (a toast
   queue, tab arrow keys), its preview page documents the ARIA contract and the
-  consumer writes the script. Design ships no JS.
+  consumer writes the script. The one script design ships is
+  `image-viewer.mjs`, because its gestures are the component (ADR-0027).
 - **Tokens only.** No hex. Every rule here that sets a background is
   contrast-checked in both themes (`npm run check`): its text colour at 4.5:1,
   its border or outline at 3:1. A control's edge is `--line-control`; the
@@ -1071,6 +1072,10 @@ the layout primitives whose names Tailwind already uses (§11).
   `aria-hidden`; an icon-only button carries an `aria-label`. Need one that
   isn't there? Add it from Lucide in a PR; don't draw one or pull in another
   set. Brand logos are the exception and stay with their brands.
+- **A picture people have to read opens.** A diagram or screenshot whose text is
+  too small in its column takes the image viewer: `zoomable(images)` from
+  `image-viewer.mjs`. First ask whether a better drawing would be readable in
+  place: a wide flow drawn top to bottom often is.
 - **Chip, segmented or tag.** A filter chip (`.chip`, a `<button>` with
   `aria-pressed`) toggles one filter on a list, and any number can be on. One
   of a few is `.segmented`; a filter already applied, with a remove button, is

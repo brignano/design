@@ -26,6 +26,8 @@
     "themes/",
     "components.css",
     "controls.css",
+    "image-viewer.mjs",
+    "image-viewer.d.mts",
     "product-page.css",
     "templates/",
     "icons/",
@@ -49,6 +51,10 @@
     "./tailwind.css": "./tailwind.css",
     "./components.css": "./components.css",
     "./controls.css": "./controls.css",
+    "./image-viewer.mjs": {
+      "types": "./image-viewer.d.mts",
+      "default": "./image-viewer.mjs"
+    },
     "./product-page.css": "./product-page.css",
     "./templates/*": "./templates/*",
     "./icons/*": "./icons/*",
