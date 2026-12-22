@@ -41,6 +41,7 @@ function fits(b, s, what) {
   assert.ok(b.x >= s.x + 15 && b.x + b.width <= s.x + s.width - 15 && b.y >= s.y + 15 && b.y + b.height <= s.y + s.height - 15, `${what} shows whole`);
   assert.ok(s.width - b.width < 34 || s.height - b.height < 34, `${what} fills the window`);
 }
+const overflow = (page) => page.evaluate(() => getComputedStyle(document.documentElement).overflowY);
 const settle = () => new Promise((r) => setTimeout(r, 400)); // past the double-click window
 
 try {
@@ -52,6 +53,7 @@ try {
     const s = await stage();
     const whole = await box();
     fits(whole, s, 'a wide picture');
+    assert.equal(await overflow(page), 'hidden', 'the page behind holds still');
     await viewer.locator('.image-viewer-hint[data-done]').waitFor({ state: 'attached', timeout: 5000 }); // the hint goes by itself
 
     // Whole, it follows the window. Zoomed in, it keeps its size.
@@ -104,7 +106,7 @@ try {
 
     await page.mouse.click(px, s.y + s.height - 8);
     assert.ok(!(await viewer.isVisible()), 'a press outside the picture closes it');
-    assert.equal(await page.evaluate(() => document.documentElement.style.overflow), '', 'the page scrolls again');
+    assert.notEqual(await overflow(page), 'hidden', 'the page scrolls again');
 
     const enlarge = page.getByRole('button', { name: 'Enlarge: One request, end to end' }).first();
     await enlarge.press('Enter');
@@ -113,13 +115,18 @@ try {
     assert.ok(!(await viewer.isVisible()), 'Esc closes it');
     assert.ok(await enlarge.evaluate((el) => el === document.activeElement), 'focus goes back to the button');
 
+    // A site that swaps its page while a picture is open gets its scrolling back.
+    await enlarge.press('Enter');
+    await viewer.evaluate((el) => el.remove());
+    assert.notEqual(await overflow(page), 'hidden', 'dropping the dialog frees the page');
+
     // A double click on the page's picture opens it once, wherever the second half lands.
     const spot = await img.boundingBox();
     await page.mouse.dblclick(spot.x + 40, spot.y + 8);
     assert.ok(await viewer.isVisible(), 'a double click on the page leaves it open');
     await page.keyboard.press('Escape');
 
-    // Links: one to the picture's own file opens the viewer, any other is left alone.
+    // Links: one straight to an image file opens the viewer, any other is left alone.
     const links = await page.evaluate(async () => {
       const { zoomable } = await import('/image-viewer.mjs');
       const main = document.querySelector('.figure').parentElement;
@@ -165,6 +172,23 @@ try {
     fits(await box(), await stage(), 'after the phone turns');
     await viewer.getByRole('button', { name: 'Close' }).tap();
     assert.ok(!(await viewer.isVisible()), 'Close closes it');
+
+    // A tap outside the picture closes it and never reaches the page underneath.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => {
+      window.hits = 0;
+      const under = document.body.appendChild(document.createElement('button'));
+      under.id = 'under';
+      under.style.cssText = 'position:fixed;left:0;bottom:0;width:100%;height:200px';
+      under.addEventListener('click', () => { window.hits++; });
+    });
+    await img.evaluate((el) => el.click());
+    await settle();
+    await page.touchscreen.tap(195, 744);
+    await settle();
+    assert.ok(!(await viewer.isVisible()), 'a tap outside the picture closes it');
+    assert.equal(await page.evaluate(() => window.hits), 0, 'and does not press the page underneath');
+    await page.evaluate(() => document.getElementById('under').remove());
 
     // A site's own rule for pictures doesn't squash a zoomed one.
     await page.addStyleTag({ content: 'img { max-width: 100%; max-height: 100%; }' });

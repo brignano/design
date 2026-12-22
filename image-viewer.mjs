@@ -91,10 +91,8 @@ function build() {
     e.preventDefault();
     used();
   });
-  let scrolling = '';
   let opened = 0;
   let reading; // the hint's timer
-  dialog.addEventListener('close', () => { document.documentElement.style.overflow = scrolling; });
   addEventListener('resize', () => { if (dialog.open) fitted ? fit() : zoomTo(k); });
 
   const at = (e) => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -155,11 +153,7 @@ function build() {
     if (!fingers.delete(e.pointerId) || fingers.size) return;
     stage.removeAttribute('data-moving');
     if (moved || e.type === 'pointercancel') return;
-    if (!onPicture) {
-      // Not the second half of a double click on the page's picture.
-      if (e.timeStamp - opened > 350) dialog.close();
-      return;
-    }
+    if (!onPicture) return;
     // A double click or double tap zooms in there, or back to the whole picture.
     const [px, py] = start;
     if (e.timeStamp - last.t < 350 && Math.hypot(px - last.x, py - last.y) < 30) {
@@ -169,6 +163,12 @@ function build() {
       else zoomTo(Math.max(1, k * 2), px, py);
     } else last = { t: e.timeStamp, x: px, y: py };
   }
+  // A press outside the picture closes it. On the click, not the pointerup: a
+  // tap's click comes later and would land on the page underneath. And not on
+  // the second half of a double click on the page's picture.
+  stage.addEventListener('click', (e) => {
+    if (!moved && !onPicture && e.timeStamp - opened > 350) dialog.close();
+  });
   stage.addEventListener('pointerup', lift);
   stage.addEventListener('pointercancel', lift);
 
@@ -183,10 +183,8 @@ function build() {
     clearTimeout(reading);
     reading = setTimeout(used, 3000); // it can sit on the foot of a tall picture
     fingers.clear();
-    scrolling = document.documentElement.style.overflow;
     dialog.showModal();
     opened = performance.now();
-    document.documentElement.style.overflow = 'hidden';
     dialog.focus({ preventScroll: true }); // not a button: the keys work from here, with no ring on a mouse press
     fit();
   }
@@ -214,7 +212,8 @@ export function openImage(img, { title = img.alt || 'Picture' } = {}) {
  * Let each <img> open in the viewer: by pressing it, or the Enlarge button
  * added under it. Its name comes from data-zoom-title, then the figure's
  * caption, then its alt text. An image inside a link is left alone, unless the
- * link only opens the picture itself. Safe to call twice.
+ * link goes straight to an image file; the viewer then shows the picture on the
+ * page. Safe to call twice.
  */
 export function zoomable(images) {
   for (const img of images) {

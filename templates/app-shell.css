@@ -42,7 +42,7 @@
      from the inline end, over the main view.
    - 75rem and up: the detail panel is a third column beside the main view.
 
-   Your script (design ships no JS; previews/app-shell.html has it):
+   Your script (design ships no JS for this; previews/app-shell.html has it):
    - Collapse: the toggle flips data-sidebar on .app-shell between expanded
      and collapsed (an icon rail), and its own aria-expanded and aria-label
      with it. Remember the choice if you like (localStorage).
