@@ -36,6 +36,11 @@ async function open(options) {
   return { context, page, img, viewer, box, stage };
 }
 const near = (a, b, what, by = 2) => assert.ok(Math.abs(a - b) <= by, `${what}: ${a} is not ${b}`);
+// Whole, and touching the padding on at least one side: as big as the window allows.
+function fits(b, s, what) {
+  assert.ok(b.x >= s.x + 15 && b.x + b.width <= s.x + s.width - 15 && b.y >= s.y + 15 && b.y + b.height <= s.y + s.height - 15, `${what} shows whole`);
+  assert.ok(s.width - b.width < 34 || s.height - b.height < 34, `${what} fills the window`);
+}
 const settle = () => new Promise((r) => setTimeout(r, 400)); // past the double-click window
 
 try {
@@ -46,7 +51,23 @@ try {
     assert.ok(await viewer.isVisible(), 'pressing the picture opens it');
     const s = await stage();
     const whole = await box();
-    assert.ok(whole.x >= s.x && whole.x + whole.width <= s.x + s.width, 'the whole picture shows first');
+    fits(whole, s, 'a wide picture');
+    await viewer.locator('.image-viewer-hint[data-done]').waitFor({ state: 'attached', timeout: 5000 }); // the hint goes by itself
+
+    // Whole, it follows the window. Zoomed in, it keeps its size.
+    await page.setViewportSize({ width: 1500, height: 900 });
+    await settle();
+    fits(await box(), await stage(), 'after the window grows');
+    await page.setViewportSize({ width: 700, height: 800 });
+    await settle();
+    fits(await box(), await stage(), 'after the window shrinks');
+    await page.keyboard.press('+');
+    const zoomed = await box();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await settle();
+    if (zoomed.width > whole.width) near((await box()).width, zoomed.width, 'zoomed in, a new window size leaves it alone');
+    await page.keyboard.press('0');
+    near((await box()).width, whole.width, 'back to the first size');
 
     // Zoom about the pointer: the point under it stays put.
     const px = 300, py = whole.y + whole.height / 2;
@@ -122,7 +143,7 @@ try {
     assert.ok(await viewer.isVisible(), 'a tap opens it');
     const first = await box();
     const s = await stage();
-    assert.ok(first.width > s.width * 2, 'a wide picture opens at a readable size on a phone');
+    fits(first, s, 'a wide picture on a phone');
     await settle();
 
     const cdp = await context.newCDPSession(page);
@@ -139,8 +160,37 @@ try {
     assert.ok(close.width >= 44 && close.height >= 44, 'Close is a 44px target');
     await viewer.getByRole('button', { name: 'Fit' }).tap();
     assert.ok((await box()).width <= s.width, 'Fit shows the whole picture');
+    await page.setViewportSize({ width: 844, height: 390 });
+    await settle();
+    fits(await box(), await stage(), 'after the phone turns');
     await viewer.getByRole('button', { name: 'Close' }).tap();
     assert.ok(!(await viewer.isVisible()), 'Close closes it');
+
+    // A site's own rule for pictures doesn't squash a zoomed one.
+    await page.addStyleTag({ content: 'img { max-width: 100%; max-height: 100%; }' });
+
+    // Tall and small pictures open the same way, on a phone and on a laptop.
+    for (const [width, height] of [[390, 844], [1280, 800]]) {
+      await page.setViewportSize({ width, height });
+      for (const [w, h] of [[900, 2600], [420, 260]]) {
+        await page.evaluate(async ([w, h]) => {
+          const { openImage } = await import('/image-viewer.mjs');
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%"/></svg>`;
+          const i = new Image();
+          i.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+          await i.decode();
+          openImage(i, { title: 'A test picture' });
+        }, [w, h]);
+        const b = await box();
+        fits(b, await stage(), `${w} by ${h} in ${width} by ${height}`);
+        await page.keyboard.press('+');
+        await page.keyboard.press('+');
+        const big = await box();
+        assert.ok(big.width > b.width * 1.9, 'and + zooms in from there');
+        near(big.width / big.height, w / h, 'in proportion', 0.02);
+        await page.keyboard.press('Escape');
+      }
+    }
     await context.close();
   }
   console.log('image viewer: every check passed');

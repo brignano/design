@@ -106,8 +106,8 @@
     <ul>
       <li>The script adds <code>.zoomable</code> to the image and an Enlarge button (<code>.zoomable-open</code>) under it, never on it. Without script the page is unchanged.</li>
       <li>The name in the bar is <code>data-zoom-title</code>, then the figure's caption, then the alt text.</li>
-      <li>The whole picture shows first. When that would be under 40% of its own size, as a wide diagram is on a phone, it opens at 80% where it was pressed, with Fit one press away.</li>
-      <li>Double click or double tap zooms in at that point, and again shows the whole picture. Zoom stops at three times the picture's own size.</li>
+      <li>It opens whole, as big as the window allows, and stays fitted when the window changes size or a phone turns. Fit goes back to that. The hint at the foot fades after three seconds, or on the first move.</li>
+      <li>Double click or double tap zooms in at that point, and again shows the whole picture. Zoom stops at three times the picture's own size, or twice the fitted size for a small picture.</li>
       <li>A link that opens the picture's own file opens the viewer instead. ⌘ or Ctrl with a click still opens the file in a new tab.</li>
       <li><code>openImage(img, { title })</code> opens one image from your own button.</li>
     </ul>

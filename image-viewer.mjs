@@ -16,8 +16,7 @@ const PLUS = icon('<path d="M5 12h14"/><path d="M12 5v14"/>');
 const CLOSE = icon('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>');
 
 const MAX = 3; // times the picture's own size
-const TOO_SMALL = 0.4; // when the whole picture would be drawn smaller than this…
-const READABLE = 0.8; // …it opens at this size instead, where the reader pressed
+const STEP = 1.5; // one press of plus or minus
 const PAD = 16;
 
 let viewer;
@@ -42,12 +41,16 @@ function build() {
   const stage = dialog.querySelector('.image-viewer-stage');
   const pic = stage.querySelector('img');
   const hint = stage.querySelector('.image-viewer-hint');
+  // Inline, because a site's own unlayered `img { max-width: 100% }` beats the CSS and squashes a zoomed picture.
+  pic.style.maxWidth = pic.style.maxHeight = 'none';
   const level = dialog.querySelector('.image-viewer-level');
 
   let nw = 1, nh = 1; // the picture's own size
   let k = 1, x = 0, y = 0; // its scale, and its corner on the stage
+  let fitted = true; // showing whole, so it follows the window when that changes size
 
-  const fitScale = () => Math.min((stage.clientWidth - 2 * PAD) / nw, (stage.clientHeight - 2 * PAD) / nh, 1);
+  // As big as the window allows, so a small picture grows to it as well.
+  const fitScale = () => Math.min((stage.clientWidth - 2 * PAD) / nw, (stage.clientHeight - 2 * PAD) / nh, MAX);
   // Centred while it is smaller than the stage; otherwise its edges stop at the padding.
   const hold = (at, size, room) => (size + 2 * PAD <= room ? (room - size) / 2 : Math.min(PAD, Math.max(room - size - PAD, at)));
   function draw() {
@@ -61,16 +64,18 @@ function build() {
   }
   // Zoom, keeping the point (cx, cy) of the stage still.
   function zoomTo(next, cx = stage.clientWidth / 2, cy = stage.clientHeight / 2) {
-    const to = Math.min(MAX, Math.max(fitScale(), next));
+    const whole = fitScale();
+    const to = Math.min(Math.max(MAX, whole * 2), Math.max(whole, next)); // even a small picture zooms in from whole
+    fitted = to <= whole;
     x = cx - ((cx - x) * to) / k;
     y = cy - ((cy - y) * to) / k;
     k = to;
     draw();
   }
-  const fit = () => { k = fitScale(); draw(); };
+  const fit = () => { fitted = true; k = fitScale(); draw(); };
   const used = () => hint.toggleAttribute('data-done', true);
 
-  const acts = { in: () => zoomTo(k * 1.4), out: () => zoomTo(k / 1.4), fit, close: () => dialog.close() };
+  const acts = { in: () => zoomTo(k * STEP), out: () => zoomTo(k / STEP), fit, close: () => dialog.close() };
   dialog.addEventListener('click', (e) => {
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (act) { used(); acts[act](); }
@@ -88,8 +93,9 @@ function build() {
   });
   let scrolling = '';
   let opened = 0;
+  let reading; // the hint's timer
   dialog.addEventListener('close', () => { document.documentElement.style.overflow = scrolling; });
-  addEventListener('resize', () => { if (dialog.open) zoomTo(k); });
+  addEventListener('resize', () => { if (dialog.open) fitted ? fit() : zoomTo(k); });
 
   const at = (e) => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   stage.addEventListener('wheel', (e) => {
@@ -166,7 +172,7 @@ function build() {
   stage.addEventListener('pointerup', lift);
   stage.addEventListener('pointercancel', lift);
 
-  function open(img, title, fx, fy) {
+  function open(img, title) {
     dialog.querySelector('.image-viewer-title').textContent = title;
     pic.alt = img.alt;
     pic.src = img.currentSrc || img.src;
@@ -174,37 +180,34 @@ function build() {
     nh = img.naturalHeight;
     hint.textContent = matchMedia('(pointer: coarse)').matches ? 'Pinch to zoom, drag to move' : 'Scroll or pinch to zoom, drag to move';
     hint.removeAttribute('data-done');
+    clearTimeout(reading);
+    reading = setTimeout(used, 3000); // it can sit on the foot of a tall picture
     fingers.clear();
     scrolling = document.documentElement.style.overflow;
     dialog.showModal();
     opened = performance.now();
     document.documentElement.style.overflow = 'hidden';
     dialog.focus({ preventScroll: true }); // not a button: the keys work from here, with no ring on a mouse press
-    const whole = fitScale();
-    k = whole < TOO_SMALL ? READABLE : whole;
-    x = stage.clientWidth / 2 - fx * nw * k;
-    y = stage.clientHeight / 2 - fy * nh * k;
-    draw();
+    fit();
   }
   return { dialog, open };
 }
 
 /**
- * Open one <img> in the viewer. (fx, fy) is the point of the picture to start
- * at when it is too big to show whole, each from 0 to 1.
+ * Open one <img> in the viewer, whole and as big as the window allows.
  */
-export function openImage(img, { title = img.alt || 'Picture', fx = 0, fy = 0 } = {}) {
+export function openImage(img, { title = img.alt || 'Picture' } = {}) {
   if (!img.naturalWidth) {
     // Lazy and not loaded yet: fetch it, then open. A broken picture stays shut.
     if (!img.complete || img.loading === 'lazy') {
-      img.addEventListener('load', () => openImage(img, { title, fx, fy }), { once: true });
+      img.addEventListener('load', () => openImage(img, { title }), { once: true });
       img.loading = 'eager';
     }
     return;
   }
   // A site that swaps its page content may have dropped the dialog with it.
   if (!viewer?.dialog.isConnected) viewer = build();
-  if (!viewer.dialog.open) viewer.open(img, title, fx, fy);
+  if (!viewer.dialog.open) viewer.open(img, title);
 }
 
 /**
@@ -229,10 +232,7 @@ export function zoomable(images) {
     (link || img).addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // open the link in a new tab, as asked
       e.preventDefault();
-      const r = img.getBoundingClientRect();
-      // Enter on the link is a click with no position.
-      const spot = e.detail ? { fx: (e.clientX - r.left) / r.width, fy: (e.clientY - r.top) / r.height } : {};
-      openImage(img, { title, ...spot });
+      openImage(img, { title });
     });
   }
 }
