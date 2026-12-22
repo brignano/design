@@ -59,9 +59,9 @@
         <header class="card-header"><h2 class="card-title"><a href="#l-sites">Sites</a></h2><p class="card-meta">Product page in magenta</p></header>
         <div class="card-body"><p>A website from a few sentences.</p></div>
       </article>
-      <article class="card card-link">
+      <article class="card card-link" data-mark="green">
         <div class="card-media card-stage"><svg viewBox="0 0 320 180" aria-hidden="true"><path d="M60 40 V140 H260" style="stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/><path d="M60 92 H260" style="stroke:var(--ink-soft);fill:none;stroke-width:2;stroke-dasharray:6 6"/><path d="M70 130 L120 118 L170 96 L220 70 L250 52" style="stroke:var(--mark-current);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/><circle cx="178" cy="92" r="6" style="fill:var(--mark-current)"/></svg></div>
-        <header class="card-header"><h2 class="card-title"><a href="#l-breakeven">Breakeven</a></h2><p class="card-meta">No product page: the family amber</p></header>
+        <header class="card-header"><h2 class="card-title"><a href="#l-breakeven">Breakeven</a></h2><p class="card-meta">Product page in green</p></header>
         <div class="card-body"><p>When a purchase pays for itself.</p></div>
       </article>
     </div>
@@ -102,9 +102,9 @@
         <header class="card-header"><h2 class="card-title"><a href="#d-sites">Sites</a></h2><p class="card-meta">Product page in magenta</p></header>
         <div class="card-body"><p>A website from a few sentences.</p></div>
       </article>
-      <article class="card card-link">
+      <article class="card card-link" data-mark="green">
         <div class="card-media card-stage"><svg viewBox="0 0 320 180" aria-hidden="true"><path d="M60 40 V140 H260" style="stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/><path d="M60 92 H260" style="stroke:var(--ink-soft);fill:none;stroke-width:2;stroke-dasharray:6 6"/><path d="M70 130 L120 118 L170 96 L220 70 L250 52" style="stroke:var(--mark-current);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/><circle cx="178" cy="92" r="6" style="fill:var(--mark-current)"/></svg></div>
-        <header class="card-header"><h2 class="card-title"><a href="#d-breakeven">Breakeven</a></h2><p class="card-meta">No product page: the family amber</p></header>
+        <header class="card-header"><h2 class="card-title"><a href="#d-breakeven">Breakeven</a></h2><p class="card-meta">Product page in green</p></header>
         <div class="card-body"><p>When a purchase pays for itself.</p></div>
       </article>
     </div>
@@ -170,7 +170,7 @@
     <ul>
       <li>Only on a card that stands for a product, behind that product's picture (DESIGN.md §3, ADR-0018). Not for trips, posts or anything else.</li>
       <li>Put <code>data-mark</code> on the card (or a section around it). The field is the same 8% mix as the hero stage on the product's page, so the two match.</li>
-      <li>A product without a product page has no <code>data-mark</code> and stays on the family amber.</li>
+      <li>Each listed project has its own <code>data-mark</code> (DESIGN.md §3). One that isn't in that table has none and stays on the family amber.</li>
       <li>The mark is the picture's ground only. The title, links, pills and buttons on the card stay as they are.</li>
     </ul>
 <pre tabindex="0">&lt;article class="card card-link" data-mark="teal"&gt;
