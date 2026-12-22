@@ -135,7 +135,8 @@ function side(value, i) {
 const SCALE_BLOCKS = ['.tier-marketing', '@media (pointer: coarse) > :root:not(.tier-marketing)', "[data-density='compact']"];
 // [data-mark] points --mark-current at an existing mark token (ADR-0014). Same
 // terms as the blocks above: a var() to a token, never a colour of its own.
-const MARK_BLOCKS = ["[data-mark='teal']", "[data-mark='violet']", "[data-mark='magenta']"];
+const MARK_BLOCKS = ["[data-mark='teal']", "[data-mark='violet']", "[data-mark='magenta']",
+  "[data-mark='blue']", "[data-mark='green']", "[data-mark='brick']", "[data-mark='plum']", "[data-mark='olive']", "[data-mark='slate']"];
 const tokens = new Map();
 for (const f of ['tokens.css', 'tokens.chart.css'])
   for (const { selector, decls } of blocks(read(f)))
@@ -199,7 +200,8 @@ const STEPS = { '--bg': ['--neutral-25', '--neutral-0'], '--card': ['--neutral-0
   // The danger button's fills are the state hue in light; only dark has its own.
   '--danger-fill': ['--danger', null], '--danger-fill-hover': ['--danger-ink', null], '--danger-fill-pressed': ['--danger-ink', null],
   // A product's fill is its mark in light; only dark has its own (ADR-0017).
-  '--mark-teal-fill': ['--mark-teal', null], '--mark-violet-fill': ['--mark-violet', null], '--mark-magenta-fill': ['--mark-magenta', null] };
+  '--mark-teal-fill': ['--mark-teal', null], '--mark-violet-fill': ['--mark-violet', null], '--mark-magenta-fill': ['--mark-magenta', null],
+  '--mark-blue-fill': ['--mark-blue', null], '--mark-green-fill': ['--mark-green', null], '--mark-brick-fill': ['--mark-brick', null], '--mark-plum-fill': ['--mark-plum', null], '--mark-olive-fill': ['--mark-olive', null], '--mark-slate-fill': ['--mark-slate', null] };
 for (const [k, steps] of Object.entries(STEPS))
   steps.forEach((step, i) => {
     const [theme, map] = i ? ['dark', dark] : ['light', light];
@@ -241,7 +243,7 @@ for (const [k] of tokens) {
 
 // A mark's fills and its page ground sit at that mark's own hue, theme by
 // theme (ADR-0017). '' is the family amber, whose mark is --mark.
-const MARK_FAMILIES = ['', '-teal', '-violet', '-magenta'];
+const MARK_FAMILIES = ['', '-teal', '-violet', '-magenta', '-blue', '-green', '-brick', '-plum', '-olive', '-slate'];
 for (const f of MARK_FAMILIES)
   for (const step of ['fill', 'fill-hover', 'fill-pressed', 'surface'])
     for (const [theme, map] of [['light', light], ['dark', dark]]) {
@@ -298,7 +300,7 @@ floors.push(['--action', '--action-surface', MARK]);
 // takes --code-string, so --code-comment is not paired with the wash.
 for (const fg of ['--code-ink', '--code-keyword', '--code-string']) floors.push([fg, '--code-highlight', TEXT]);
 for (const fg of ['--code-ink', '--code-keyword', '--code-string', '--code-comment']) floors.push([fg, '--code-surface', TEXT]);
-for (const fg of ['--action', '--success', '--attention', '--danger', '--line-control', '--mark', '--mark-current', '--mark-teal', '--mark-violet', '--mark-magenta'])
+for (const fg of ['--action', '--success', '--attention', '--danger', '--line-control', '--mark', '--mark-current', '--mark-teal', '--mark-violet', '--mark-magenta', '--mark-blue', '--mark-green', '--mark-brick', '--mark-plum', '--mark-olive', '--mark-slate'])
   for (const bg of ['--card', '--bg']) floors.push([fg, bg, MARK]);
 // Chart series: light slots 3–5 are exempt by the relief rule in tokens.chart.css.
 for (let n = 1; n <= 8; n++) floors.push([`--chart-${n}`, '--chart-surface', MARK, n >= 3 && n <= 5 ? 'dark' : null]);
