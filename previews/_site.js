@@ -154,7 +154,9 @@
   // the top level: the private *.workers.dev and PR preview URLs, local
   // files and design-tool iframes send nothing.
   const GA_MEASUREMENT_ID = 'G-QGJLCCQ9X8';
-  if (location.hostname === 'design.brignano.io' && top) {
+  // Nor does a browser that opened https://brignano.io/api/visits?count=off,
+  // which sets the visits=off cookie for every brignano.io site.
+  if (location.hostname === 'design.brignano.io' && top && !/(^|; )visits=off/.test(document.cookie)) {
     const ga = document.createElement('script');
     ga.async = true;
     ga.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
