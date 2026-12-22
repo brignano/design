@@ -46,11 +46,13 @@ function build() {
   const level = dialog.querySelector('.image-viewer-level');
 
   let nw = 1, nh = 1; // the picture's own size
+  let drawing = false; // an SVG, sharp at any size
   let k = 1, x = 0, y = 0; // its scale, and its corner on the stage
   let fitted = true; // showing whole, so it follows the window when that changes size
 
-  // As big as the window allows, so a small picture grows to it as well.
-  const fitScale = () => Math.min((stage.clientWidth - 2 * PAD) / nw, (stage.clientHeight - 2 * PAD) / nh, MAX);
+  // As big as the window allows. A small drawing grows to it; a small photo or
+  // screenshot stops at its own size, because past that it blurs.
+  const fitScale = () => Math.min((stage.clientWidth - 2 * PAD) / nw, (stage.clientHeight - 2 * PAD) / nh, drawing ? MAX : 1);
   // Centred while it is smaller than the stage; otherwise its edges stop at the padding.
   const hold = (at, size, room) => (size + 2 * PAD <= room ? (room - size) / 2 : Math.min(PAD, Math.max(room - size - PAD, at)));
   function draw() {
@@ -167,7 +169,7 @@ function build() {
   // tap's click comes later and would land on the page underneath. And not on
   // the second half of a double click on the page's picture.
   stage.addEventListener('click', (e) => {
-    if (!moved && !onPicture && e.timeStamp - opened > 350) dialog.close();
+    if (!moved && !onPicture && e.target !== pic && e.timeStamp - opened > 350) dialog.close();
   });
   stage.addEventListener('pointerup', lift);
   stage.addEventListener('pointercancel', lift);
@@ -178,6 +180,7 @@ function build() {
     pic.src = img.currentSrc || img.src;
     nw = img.naturalWidth;
     nh = img.naturalHeight;
+    drawing = /^data:image\/svg|\.svg($|[?#])/i.test(pic.src);
     hint.textContent = matchMedia('(pointer: coarse)').matches ? 'Pinch to zoom, drag to move' : 'Scroll or pinch to zoom, drag to move';
     hint.removeAttribute('data-done');
     clearTimeout(reading);
@@ -192,7 +195,7 @@ function build() {
 }
 
 /**
- * Open one <img> in the viewer, whole and as big as the window allows.
+ * Open one <img> in the viewer, whole, fitted to the window.
  */
 export function openImage(img, { title = img.alt || 'Picture' } = {}) {
   if (!img.naturalWidth) {

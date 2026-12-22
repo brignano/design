@@ -214,6 +214,19 @@ try {
         near(big.width / big.height, w / h, 'in proportion', 0.02);
         await page.keyboard.press('Escape');
       }
+      // A small screenshot stops at its own size, where it is still sharp.
+      await page.evaluate(async () => {
+        const { openImage } = await import('/image-viewer.mjs');
+        const canvas = Object.assign(document.createElement('canvas'), { width: 200, height: 120 });
+        const i = new Image();
+        i.src = canvas.toDataURL();
+        await i.decode();
+        openImage(i, { title: 'A test screenshot' });
+      });
+      near((await box()).width, 200, 'a small screenshot is not stretched');
+      await page.keyboard.press('+');
+      near((await box()).width, 300, 'but + still zooms it');
+      await page.keyboard.press('Escape');
     }
     await context.close();
   }

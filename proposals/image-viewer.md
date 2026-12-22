@@ -18,8 +18,9 @@ Driftwood and Breakeven pictures, approved 2026-12-22.
 - Scroll or pinch zooms about the pointer, drag moves, double click zooms in
   and back out. Buttons and keys do the same.
 - Esc, Close or a press outside the picture closes it.
-- Every picture opens whole, as big as the window allows, and stays fitted when
-  the window changes size. The wireframe opened a wide diagram zoomed in on a
+- Every picture opens whole and fitted to the window, and stays fitted when the
+  window changes size. A small SVG grows to fill it; a small screenshot stays at
+  its own size, where it is sharp. The wireframe opened a wide diagram zoomed in on a
   phone; Anthony tried it and asked for fit first (2026-12-22).
 
 ## What ships

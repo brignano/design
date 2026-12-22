@@ -2358,7 +2358,7 @@
     transition: opacity var(--duration-fast) var(--ease);
   }
   .image-viewer[open] { display: flex; opacity: 1; }
-  html:has(.image-viewer:modal) { overflow: hidden; } /* clears itself, even when a site drops the dialog with its page */
+  html:has(.image-viewer:modal) { overflow: hidden !important; } /* clears itself, even when a site drops the dialog with its page */
   .image-viewer:focus { outline: none; } /* the window itself; what's in it keeps its ring */
   @starting-style {
     .image-viewer:modal { opacity: 0; }
