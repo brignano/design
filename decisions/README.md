@@ -36,3 +36,4 @@ record is only edited to mark it superseded; a change of mind is a new record.
 | [0026](0026-platform-shell.md) | The platform shell is the app shell plus a bar, and pages cross-fade | 2026-12-17 |
 | [0027](0027-a-mark-per-project.md) | Every listed project has its own mark | 2026-12-22 |
 | [0028](0028-image-viewer-script.md) | The image viewer ships its script | 2026-12-22 |
+| [0029](0029-a-lime-mark-for-homelab.md) | Homelab's mark is its theme's lime | 2026-12-22 |

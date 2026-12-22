@@ -592,7 +592,7 @@
         "light": "#0e7c86",
         "dark": "#4cc0cb"
       },
-      "$description": "── Product marks — one per project ─────────────────────────────\nEach product's marketing page picks one, so Driftwood, Guidebook and\nSites don't read as the same page with the words swapped (ADR-0011).\nSame contract as --mark: it inks the product's graphics (its glyph,\nthe hero rule, the proof's stage, step numerals), never a link, text\nor state. On a product page only, it may also fill the primary button\nand wash the ground, through the -fill and -surface steps below\n(ADR-0017). Teal, violet and magenta sit away from every state\nhue. Blue, green and brick sit nearer cobalt, forest and rust, so a\nstate beside them always carries its word and never uses the mark\n(ADR-0027). Slate is the neutral one. All ≥ 3:1 on --bg and\n--card in both themes. product-page.css maps one onto --pp-mark via\ndata-mark on .pp."
+      "$description": "── Product marks — one per project ─────────────────────────────\nEach product's marketing page picks one, so Driftwood, Guidebook and\nSites don't read as the same page with the words swapped (ADR-0011).\nSame contract as --mark: it inks the product's graphics (its glyph,\nthe hero rule, the proof's stage, step numerals), never a link, text\nor state. On a product page only, it may also fill the primary button\nand wash the ground, through the -fill and -surface steps below\n(ADR-0017). Teal, violet and magenta sit away from every state\nhue. Blue, green and brick sit nearer cobalt, forest and rust, so a\nstate beside them always carries its word and never uses the mark\n(ADR-0027). Slate is the neutral one. Lime is Homelab's\ntheme lime in dark; in light it is a deeper step, since the theme's\nown is 1.29:1 on white (ADR-0029). All ≥ 3:1 on --bg and\n--card in both themes. product-page.css maps one onto --pp-mark via\ndata-mark on .pp."
     },
     "mark-violet": {
       "$type": "color",
@@ -650,13 +650,20 @@
         "dark": "#b0b0b9"
       }
     },
+    "mark-lime": {
+      "$type": "color",
+      "$value": {
+        "light": "#679301",
+        "dark": "#bff538"
+      }
+    },
     "mark-fill": {
       "$type": "color",
       "$value": {
         "light": "#a66707",
         "dark": "#a06a05"
       },
-      "$description": "── A mark as a fill and a ground — product pages only (ADR-0017) ────\nOn a product's marketing page, and nowhere else, the mark may fill the\none primary button and wash the page ground. Never in an app, never a\nlink, text or a state. The mark tokens above don't move: like --action beside\n--action-ink and --danger-fill beside --danger, the fill is its own step.\n\n  -fill          the button, under a white --on-mark label in both themes.\n                 In light it IS the mark (amber is deepened to carry the\n                 label); in dark it sits at the mark's hue, as light as a\n                 white label allows (4.5:1), the method ADR-0015 used\n                 for cobalt.\n  -fill-hover, -fill-pressed   step darker in both themes.\n  -surface       the page ground: a faint, opaque tint at the mark's hue\n                 that --ink, --ink-soft and --action-ink all read on.\n\nLabels, light / dark:   fill          hover         pressed\n  amber (the family)    4.60 / 4.61   6.09 / 5.65   7.63 / 6.92\n  teal                  4.95 / 4.56   6.70 / 5.60   8.31 / 6.90\n  violet                6.05 / 4.57   8.23 / 5.68   10.24 / 6.94\n  magenta               5.79 / 4.57   7.83 / 5.61   9.71 / 6.91\n  blue                  4.81 / 4.61   6.61 / 5.79   8.26 / 7.33\n  green                 4.83 / 4.56   6.62 / 5.72   8.20 / 7.23\n  brick                 5.14 / 4.59   7.13 / 5.77   8.80 / 7.33\n  plum                  5.15 / 4.58   7.13 / 5.78   8.83 / 7.34\n  olive                 4.84 / 4.59   6.68 / 5.77   8.25 / 7.31\n  slate                 4.84 / 4.57   6.73 / 5.78   8.25 / 7.27\n\nUse the unprefixed four: `data-mark` points them at a product's, as it\ndoes --mark-current. With no attribute they are the family amber."
+      "$description": "── A mark as a fill and a ground — product pages only (ADR-0017) ────\nOn a product's marketing page, and nowhere else, the mark may fill the\none primary button and wash the page ground. Never in an app, never a\nlink, text or a state. The mark tokens above don't move: like --action beside\n--action-ink and --danger-fill beside --danger, the fill is its own step.\n\n  -fill          the button, under a white --on-mark label in both themes.\n                 In light it IS the mark (amber and lime are deepened to carry the\n                 label); in dark it sits at the mark's hue, as light as a\n                 white label allows (4.5:1), the method ADR-0015 used\n                 for cobalt.\n  -fill-hover, -fill-pressed   step darker in both themes.\n  -surface       the page ground: a faint, opaque tint at the mark's hue\n                 that --ink, --ink-soft and --action-ink all read on.\n\nLabels, light / dark:   fill          hover         pressed\n  amber (the family)    4.60 / 4.61   6.09 / 5.65   7.63 / 6.92\n  teal                  4.95 / 4.56   6.70 / 5.60   8.31 / 6.90\n  violet                6.05 / 4.57   8.23 / 5.68   10.24 / 6.94\n  magenta               5.79 / 4.57   7.83 / 5.61   9.71 / 6.91\n  blue                  4.81 / 4.61   6.61 / 5.79   8.26 / 7.33\n  green                 4.83 / 4.56   6.62 / 5.72   8.20 / 7.23\n  brick                 5.14 / 4.59   7.13 / 5.77   8.80 / 7.33\n  plum                  5.15 / 4.58   7.13 / 5.78   8.83 / 7.34\n  olive                 4.84 / 4.59   6.68 / 5.77   8.25 / 7.31\n  slate                 4.84 / 4.57   6.73 / 5.78   8.25 / 7.27\n  lime                  4.62 / 4.58   6.61 / 5.84   8.32 / 7.34\n\nUse the unprefixed four: `data-mark` points them at a product's, as it\ndoes --mark-current. With no attribute they are the family amber."
     },
     "mark-fill-hover": {
       "$type": "color",
@@ -931,6 +938,34 @@
         "dark": "#19191c"
       }
     },
+    "mark-lime-fill": {
+      "$type": "color",
+      "$value": {
+        "light": "#5c8001",
+        "dark": "#608000"
+      }
+    },
+    "mark-lime-fill-hover": {
+      "$type": "color",
+      "$value": {
+        "light": "#486600",
+        "dark": "#536e00"
+      }
+    },
+    "mark-lime-fill-pressed": {
+      "$type": "color",
+      "$value": {
+        "light": "#3c5600",
+        "dark": "#465e00"
+      }
+    },
+    "mark-lime-surface": {
+      "$type": "color",
+      "$value": {
+        "light": "#e7f1db",
+        "dark": "#161b0b"
+      }
+    },
     "on-mark": {
       "$type": "color",
       "$value": {
@@ -1177,6 +1212,28 @@
     },
     "mark-surface": {
       "$value": "var(--mark-slate-surface)"
+    }
+  },
+  "data-mark-lime": {
+    "$extensions": {
+      "io.brignano": {
+        "selector": "[data-mark='lime']"
+      }
+    },
+    "mark-current": {
+      "$value": "var(--mark-lime)"
+    },
+    "mark-fill": {
+      "$value": "var(--mark-lime-fill)"
+    },
+    "mark-fill-hover": {
+      "$value": "var(--mark-lime-fill-hover)"
+    },
+    "mark-fill-pressed": {
+      "$value": "var(--mark-lime-fill-pressed)"
+    },
+    "mark-surface": {
+      "$value": "var(--mark-lime-surface)"
     }
   }
 }

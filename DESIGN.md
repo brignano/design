@@ -97,7 +97,8 @@ of projects (ADR-0027). No two share one:
 | `plum` | Design |
 | `olive` | AI Tools |
 | `slate` | Card |
-| none (the family amber) | Homelab, and anything not in this table |
+| `lime` | Homelab |
+| none (the family amber) | Anything not in this table |
 
 Set it once:
 
@@ -112,6 +113,13 @@ attribute the mark is the family amber. A project gets its own hue when it is
 listed beside the others, not before. `blue`, `green` and `brick` sit near the
 action, success and danger hues, so never let one stand in for a state: the
 state keeps its own token and its word.
+
+**When a product also has a theme** (`themes/<product>.theme`), its mark and its
+theme's colour are the same hue, so its icon belongs on its own pages. Homelab's
+`lime` is its theme's lime in dark. In light that lime can't be seen on white, so
+the mark is a deeper step of the same hue (ADR-0029). Its fills are deeper still
+in both themes, to carry a white label. `lime` sits between `olive` and `green`,
+so give each its name beside it when they appear together.
 
 The contract is `--mark`'s: a graphic only. Buttons and links stay cobalt in
 every app, so "you can act on this" looks the same everywhere a person works.
@@ -128,8 +136,8 @@ graphic (ADR-0017). There, and only there, it may do two more things:
 
 `data-mark` points all four at the product's, as it does `--mark-current`;
 with no attribute they are the family amber. The fill is its own step, the
-way `--action` sits beside `--action-ink`: in light it is the mark (amber is deepened
-to carry the label), in dark it is the mark's hue as light as a white label
+way `--action` sits beside `--action-ink`: in light it is the mark (amber and
+lime are deepened to carry the label), in dark it is the mark's hue as light as a white label
 allows. Never fill or wash with
 `--mark-teal` and its siblings directly: in dark they are pale, for drawing.
 
