@@ -1,4 +1,4 @@
-// image-viewer-check.mjs — drive image-viewer.mjs in a browser (ADR-0027).
+// image-viewer-check.mjs — drive image-viewer.mjs in a browser (ADR-0028).
 //
 //   node scripts/image-viewer-check.mjs <base-url>
 //

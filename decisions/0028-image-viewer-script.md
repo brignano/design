@@ -1,4 +1,4 @@
-# ADR-0027 — The image viewer ships its script
+# ADR-0028 — The image viewer ships its script
 
 **Status:** accepted · 2026-12-22 · #258
 

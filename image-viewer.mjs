@@ -1,4 +1,4 @@
-// image-viewer.mjs: open a picture full screen, zoom it and move it (ADR-0027).
+// image-viewer.mjs: open a picture full screen, zoom it and move it (ADR-0028).
 //
 //   import { zoomable } from '@brignano/design/image-viewer.mjs'
 //   zoomable(document.querySelectorAll('.prose img'))

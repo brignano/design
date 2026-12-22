@@ -2279,7 +2279,7 @@
   .figure > figcaption { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--slate); }
 }
 
-/* ── Image viewer (issue 258, ADR-0027) ────────────────────────────────────────
+/* ── Image viewer (issue 258, ADR-0028) ────────────────────────────────────────
    <script type="module">
      import { zoomable } from '@brignano/design/image-viewer.mjs';
      zoomable(document.querySelectorAll('.prose img'));

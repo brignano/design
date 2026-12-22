@@ -82,9 +82,24 @@ element, the answer is a neutral or a state colour.
 
 ### A product's mark follows it
 
-Each product has one mark colour (`--mark-teal`, `--mark-violet`,
-`--mark-magenta`; §13), and it is the same on its marketing page, inside its
-app and on its error pages (ADR-0014). Set it once:
+Each project has one mark colour, and it is the same on its marketing page
+(§13), inside its app, on its error pages (ADR-0014) and on its card in a list
+of projects (ADR-0027). No two share one:
+
+| Mark | Project |
+|---|---|
+| `teal` | Driftwood |
+| `violet` | Guidebook |
+| `magenta` | Sites |
+| `blue` | Standby |
+| `green` | Breakeven |
+| `brick` | HostStats |
+| `plum` | Design |
+| `olive` | AI Tools |
+| `slate` | Card |
+| none (the family amber) | Homelab, and anything not in this table |
+
+Set it once:
 
 ```html
 <html data-mark="teal">
@@ -93,8 +108,10 @@ app and on its error pages (ADR-0014). Set it once:
 `data-mark` sets `--mark-current` for everything inside the element. The brand
 glyph in `.site-brand` and `.error-page-mark` (an inline SVG in `currentColor`)
 and `.rule` draw in it; the name beside the glyph stays `--ink`. With no
-attribute the mark is the family amber, so personal tools share it. A product
-gets its own hue when it gets a product page, not before.
+attribute the mark is the family amber. A project gets its own hue when it is
+listed beside the others, not before. `blue`, `green` and `brick` sit near the
+action, success and danger hues, so never let one stand in for a state: the
+state keeps its own token and its word.
 
 The contract is `--mark`'s: a graphic only. Buttons and links stay cobalt in
 every app, so "you can act on this" looks the same everywhere a person works.
@@ -127,7 +144,7 @@ isn't its product page, may put that product's picture on its stage
 (ADR-0018): `.card-media.card-stage`, the same 8% mix of `--mark-current` as
 the hero stage on the product page, so a product looks the same on its card
 and its page. `data-mark` on the card or an ancestor picks the hue; a product
-without a product page has none and stays on the family amber.
+with no mark of its own stays on the family amber.
 
 The stage is the picture's ground and nothing else. On that card the mark
 still never colours a button, link, text, chip, badge, border or state, and
@@ -854,7 +871,7 @@ The register, so the next product can see what is taken:
 The attributes `product-page.css` gives every page:
 
 - **A mark** (`data-mark` on `.pp` or on `<html>`, the same attribute its app
-  uses, §3: `teal`, `violet` or `magenta`). It inks the product's glyph (an
+  uses; the names are in §3). It inks the product's glyph (an
   inline SVG in `currentColor`), the hero rule above the thesis, the
   **stage** (a faint field behind the hero proof), the clip's current step and
   the how-it-works numerals, and it **fills the one primary button**
@@ -1046,7 +1063,7 @@ the layout primitives whose names Tailwind already uses (§11).
   anchor positioning before any script. Where a component needs JS (a toast
   queue, tab arrow keys), its preview page documents the ARIA contract and the
   consumer writes the script. The one script design ships is
-  `image-viewer.mjs`, because its gestures are the component (ADR-0027).
+  `image-viewer.mjs`, because its gestures are the component (ADR-0028).
 - **Tokens only.** No hex. Every rule here that sets a background is
   contrast-checked in both themes (`npm run check`): its text colour at 4.5:1,
   its border or outline at 3:1. A control's edge is `--line-control`; the

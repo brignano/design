@@ -25,7 +25,7 @@ Driftwood and Breakeven pictures, approved 2026-12-22.
 
 ## What ships
 
-`image-viewer.mjs` (the one browser script in the package, ADR-0027), its CSS
+`image-viewer.mjs` (the one browser script in the package, ADR-0028), its CSS
 in `components.css`, the `maximize-2` icon and a preview page. A site opts in
 with `zoomable(images)`. It arrives in the next release; each site then picks
 it up in its own PR.
