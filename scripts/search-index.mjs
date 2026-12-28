@@ -53,7 +53,7 @@ export function partsPage() {
       const sample = page.match(/<div class="ds-plain" id="sample">([\s\S]*?)<\/div><!-- \/sample -->/)?.[1];
       if (!sample) return `      <li data-find="${find}"><a href="previews/${file}">${title}</a></li>`;
       // A picture of the part: nothing to tab to, no ids twice, menus shut.
-      const mini = sample.replace(/ (id|for|popovertarget|aria-haspopup)="[^"]*"/g, '').replace(/<div class="popover"[\s\S]*?<\/div><\/div>/, '').replace('role="status"', '');
+      const mini = sample.replace(/ (id|for|popovertarget|aria-haspopup)="[^"]*"/g, '').replace(/<div class="popover"[\s\S]*?<\/div><\/div>/, '').replace('role="status"', '').replaceAll('src="_', 'src="previews/_');
       return `      <li class="item" data-find="${find}"><a href="previews/${file}"><b>${title}</b><span>${lead}</span></a><div class="mini" inert>${mini}</div></li>`;
     });
     const short = rows.every((r) => !r.includes('class="item"'));

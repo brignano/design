@@ -33,7 +33,8 @@
   <h1 class="ds-h">Every part</h1>
   <p class="ds-lead">Each one is shown for real, in the look you picked. Open any of them to see more.</p>
   <div class="field find"><label for="q">Find a part</label><input id="q" type="search" placeholder="Try “table” or “error”" autocomplete="off"></div>
-  <p id="none" role="status" hidden>Nothing matches. Try a shorter word.</p>
+  <p id="none" role="status" hidden>No part is called that. Search inside the pages instead.</p>
+  <p class="deeper"><button type="button" class="btn btn-sm" data-find>Search inside every page</button></p>
 <!-- list: written by scripts/search-index.mjs from the pages; do not edit -->
   <section class="grp" id="controls"><h2 class="ds-h">Things you press or fill in</h2>
     <ul>
@@ -57,7 +58,7 @@
       <li class="item" data-find="dialogs on top of the page dialogs stops you for one short decision, then gets out of the way. native &lt;dialog> with showmodal(): the page behind goes inert, esc closes it and focus goes back to the button that opened it. a sheet comes in from the right on a wide screen and from the bottom on a phone. opening and closing take 150ms, and are instant with reduced motion (adr-0013)."><a href="previews/dialogs.html"><b>Dialogs</b><span>Stops you for one short decision, then gets out of the way.</span></a><div class="mini" inert><div class="dialog ds-still"><div class="dialog-header"><p class="dialog-title">Delete this trip?</p></div><div class="dialog-body"><p>The plan and notes go too. This can’t be undone.</p></div><div class="dialog-footer"><button type="button" class="btn">Keep trip</button><button type="button" class="btn btn-danger">Delete trip</button></div></div></div></li>
       <li class="item" data-find="menus on top of the page menus a short list of actions behind one button. tap anywhere else to close it. the native popover attribute: esc or a click outside closes it, and it opens below the button that opened it with css anchor positioning, flipping when there's no room. a .menu inside it lists actions or links. opening and closing take 150ms, and are instant with reduced motion (adr-0013)."><a href="previews/menus.html"><b>Menus</b><span>A short list of actions behind one button. Tap anywhere else to close it.</span></a><div class="mini" inert><button type="button" class="btn">Trip actions</button></div></li>
       <li class="item" data-find="tooltips on top of the page tooltips the name of an icon, when you point at it. a short name for an icon button, shown on hover and keyboard focus after 300ms and gone the moment you leave. never the only place something is said: touch users don't hover."><a href="previews/tooltips.html"><b>Tooltips</b><span>The name of an icon, when you point at it.</span></a><div class="mini" inert><div class="ds-still-tip"><span class="tooltip ds-still">Share trip</span></div></div></li>
-      <li class="item" data-find="image viewer on top of the page image-viewer opens a detailed picture full screen, to zoom and move around. a picture too detailed for its column opens full screen. scroll or pinch to zoom, drag to move, esc or a press outside the picture to close. press the picture below to try it."><a href="previews/image-viewer.html"><b>Image viewer</b><span>Opens a detailed picture full screen, to zoom and move around.</span></a><div class="mini" inert><div class="ds-pic" role="img" aria-label="A picture with a zoom button"><span>Your picture</span><span class="btn btn-sm">Open full screen</span></div></div></li>
+      <li class="item" data-find="image viewer on top of the page image-viewer opens a detailed picture full screen, to zoom and move around. a picture too detailed for its column opens full screen. scroll or pinch to zoom, drag to move, esc or a press outside the picture to close. press the picture below to try it."><a href="previews/image-viewer.html"><b>Image viewer</b><span>Opens a detailed picture full screen, to zoom and move around.</span></a><div class="mini" inert><figure class="figure"><img data-zoom src="previews/_image-viewer-demo.svg" alt="A sample request path: Internet, CDN, load balancer, storefront, orders API, orders queue, worker and database, joined by arrows" width="2300" height="320"><figcaption>One request, end to end</figcaption></figure></div></li>
     </ul>
   </section>
   <section class="grp" id="data"><h2 class="ds-h">Showing information</h2>
@@ -138,10 +139,10 @@
 </main>
 <script>
 document.getElementById('q').addEventListener('input', (e) => {
-  const words = e.target.value.trim().toLowerCase();
+  const words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
   let left = 0;
-  for (const li of document.querySelectorAll('[data-find]')) { li.hidden = !li.dataset.find.includes(words); if (!li.hidden) left += 1; }
-  for (const g of document.querySelectorAll('.grp')) g.hidden = Boolean(words) && !g.querySelector('[data-find]:not([hidden])');
+  for (const li of document.querySelectorAll('[data-find]')) { li.hidden = !words.every((w) => li.dataset.find.includes(w)); if (!li.hidden) left += 1; }
+  for (const g of document.querySelectorAll('.grp')) g.hidden = words.length > 0 && !g.querySelector('[data-find]:not([hidden])');
   document.getElementById('none').hidden = left > 0;
 });
 </script>

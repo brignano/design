@@ -13,7 +13,8 @@
 //   2. a failed request, or a 4xx/5xx response;
 //   3. the page scrolling sideways;
 //   4. a block with visible overflow whose content is more than 12px taller
-//      or wider than its box (a squashed or spilling block).
+//      or wider than its box (a squashed or spilling block);
+//   5. a sample on a part's page, or in the list, that is there but invisible.
 //
 // Deliberate cases go in ALLOW below, each with a reason. It is run in CI and
 // by hand; the package stays dependency-free (like fold.mjs). Needs
@@ -79,6 +80,10 @@ for (const colorScheme of SCHEMES) {
         if (de.scrollWidth > de.clientWidth + 1) out.push(`scrolls sideways: content ${de.scrollWidth}px in a ${de.clientWidth}px window`);
         const skipped = allow.length ? new Set(document.querySelectorAll(allow.join(','))) : new Set();
         const name = (el) => el.tagName.toLowerCase() + (el.id ? `#${el.id}` : '') + (typeof el.className === 'string' && el.className.trim() ? `.${el.className.trim().split(/\s+/).join('.')}` : '');
+        // A part's sample that can't be seen: a dialog or a tooltip keeps its
+        // closed state's opacity unless the sample says otherwise.
+        for (const el of document.querySelectorAll('#sample *, .item .mini *'))
+          if (el.offsetWidth && !el.closest('[popover]') && !el.matches('input') && !el.getAnimations().length && getComputedStyle(el).opacity === '0') out.push(`sample is invisible: ${name(el)}`);
         for (const el of document.body.querySelectorAll('*')) {
           if (skipped.has(el)) continue;
           const cs = getComputedStyle(el);

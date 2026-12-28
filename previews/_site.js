@@ -156,24 +156,27 @@
   const yours = document.createElement('style');
   yours.dataset.dsKeep = '';
   document.head.append(yours);
+  // Kept here as well as in storage, so a look still works, for this visit,
+  // in a browser that blocks storage.
+  const worn = { id: read('look') || '', recipe: read('look-recipe') || '', css: read('look-css') || '' };
   function wearLook() {
-    const id = read('look');
+    const { id } = worn;
     const on = top && LOOKS.has(id) && !OWN_LOOK.test(location.pathname);
     if (on) root.dataset.product = id;
     else delete root.dataset.product;
     // Every look's tokens on <html>, and the house's for .ds-house. Only once
     // a look is worn: without one the page is already the house's.
     if (on && !document.querySelector('link[href$="_looks.css"]')) addStyle(url('_looks.css'));
-    yours.textContent = on && id === 'yours' ? `:root[data-product='yours'] {${read('look-css') || ''}}` : '';
+    yours.textContent = on && id === 'yours' ? `:root[data-product='yours'] {${worn.css}}` : '';
   }
   window.dsLook = {
-    get id() { return read('look') || ''; },
-    get recipe() { return read('look-recipe') || ''; },
+    get id() { return worn.id; },
+    get recipe() { return worn.recipe; },
     set(id, { recipe, css } = {}) {
+      worn.id = id;
       write('look', id);
-      if (recipe) { write('look-recipe', recipe); write('look-css', css); }
+      if (recipe) { Object.assign(worn, { recipe, css }); write('look-recipe', recipe); write('look-css', css); }
       wearLook();
-      if (id === 'yours' && css) { root.dataset.product = id; yours.textContent = `:root[data-product='yours'] {${css}}`; } // storage blocked
       document.dispatchEvent(new CustomEvent('ds:look'));
     },
   };
@@ -618,6 +621,9 @@
   function openSearch() {
     if (!dialog || !dialog.isConnected) buildSearch();
     if (dialog.open) { input.select(); return; }
+    // From parts.html, carry on with what was typed there.
+    const typed = document.querySelector('.ds-root #q')?.value.trim();
+    if (typed) input.value = typed;
     dialog.showModal();
     input.select();
     render();

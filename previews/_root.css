@@ -63,6 +63,8 @@ html:not([data-product]) :is(.demo-brand, .demo-h) { font-family: var(--sans); t
 
 /* Every part, one row each. */
 .find { max-width: 420px; }
+.deeper { margin: 10px 0 0; }
+@media (min-width: 600px) { .deeper { display: none; } #none:not([hidden]) + .deeper { display: block; } }
 .grp { scroll-margin-top: 72px; }
 .grp h2.ds-h { margin: 32px 0 6px; font-size: 1.25rem; }
 .grp ul { list-style: none; margin: 0; padding: 0; }
@@ -83,7 +85,7 @@ html:not([data-product]) :is(.demo-brand, .demo-h) { font-family: var(--sans); t
 .later a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 820px) {
   .item { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; min-height: 112px; }
-  .item .mini { display: block; max-height: 170px; overflow: hidden; }
+  .item .mini { display: block; max-height: 220px; overflow: hidden; }
   .short ul { columns: 2; column-gap: 48px; }
   .short li { break-inside: avoid; }
 }
