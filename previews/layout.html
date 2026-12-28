@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Layout</title>
+<title>Spacing and layout, brignano design</title>
+<meta name="description" content="The gaps between things follow one scale, so nothing looks accidental.">
 <script src="_site.js"></script>
 <link rel="stylesheet" href="_preview.css">
 <link rel="stylesheet" href="../components.css">
@@ -21,7 +22,12 @@
 </style>
 </head>
 <body>
-<h1>Layout</h1>
+<h1>Spacing and layout</h1>
+<p class="ds-lead">The gaps between things follow one scale, so nothing looks accidental.</p>
+<div class="ds-plain" id="sample"><div class="ds-gaps"><i></i><i></i><i></i><i></i></div></div><!-- /sample -->
+
+<details class="ds-tech" id="technical">
+<summary>The technical part: every state, the code and the rules</summary>
 <p class="sub">Five primitives, all gap-based, so no child needs a margin. The measure and section rhythm come from the tier: 780px and 32px on the tool tier, 68ch and 96px on marketing.</p>
 <div class="pair">
   <div class="panel light"><span class="panel-label">Light · tool tier</span>
@@ -146,5 +152,6 @@
     </ul>
   </section>
 </div>
+</details>
 </body>
 </html>

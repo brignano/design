@@ -4,16 +4,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Key-value and stats</title>
+<title>Facts and numbers, brignano design</title>
+<meta name="description" content="The few figures that matter, and which way they moved.">
 <script src="_site.js"></script>
 <link rel="stylesheet" href="_preview.css">
 <link rel="stylesheet" href="../components.css">
 <link rel="stylesheet" href="_docs.css">
 </head>
 <body>
-<h1>Key-value and stats</h1>
-<p class="sub">Labelled facts in two columns, and headline numbers that say which way they moved in words.</p>
+<h1>Facts and numbers</h1>
+<p class="ds-lead">The few figures that matter, and which way they moved.</p>
+<div class="ds-plain" id="sample"><div class="stat-grid"><div class="stat"><span class="stat-label">Visitors this week</span><span class="stat-value">1,284</span><span class="stat-delta" data-dir="up" data-tone="good">Up 12%</span></div><div class="stat"><span class="stat-label">Error rate</span><span class="stat-value">0.8%</span><span class="stat-delta" data-dir="up" data-tone="bad">Up 0.3 points</span></div></div></div><!-- /sample -->
 
+<details class="ds-tech" id="technical">
+<summary>The technical part: every state, the code and the rules</summary>
+<p class="sub">Labelled facts in two columns, and headline numbers that say which way they moved in words.</p>
 <div class="pair">
   <div class="panel light"><span class="panel-label">Light</span>
     <dl class="kv">
@@ -88,5 +93,6 @@
     </ul>
   </section>
 </div>
+</details>
 </body>
 </html>

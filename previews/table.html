@@ -4,16 +4,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Table</title>
+<title>Tables, brignano design</title>
+<meta name="description" content="Compare things row by row, with numbers lined up.">
 <script src="_site.js"></script>
 <link rel="stylesheet" href="_preview.css">
 <link rel="stylesheet" href="../components.css">
 <link rel="stylesheet" href="_docs.css">
 </head>
 <body>
-<h1>Table</h1>
-<p class="sub">Tabular figures, numbers on the right, hairline rows. On a phone it scrolls sideways; it never turns into cards.</p>
+<h1>Tables</h1>
+<p class="ds-lead">Compare things row by row, with numbers lined up.</p>
+<div class="ds-plain" id="sample"><div class="table-wrap"><table class="table"><thead><tr><th scope="col">Trip</th><th scope="col">Status</th><th scope="col" class="num">Cost</th></tr></thead><tbody><tr><td>Lisbon</td><td><span class="pill pill-success">Booked</span></td><td class="num">$1,600</td></tr><tr><td>Porto</td><td><span class="pill">Draft</span></td><td class="num">$740</td></tr></tbody></table></div></div><!-- /sample -->
 
+<details class="ds-tech" id="technical">
+<summary>The technical part: every state, the code and the rules</summary>
+<p class="sub">Tabular figures, numbers on the right, hairline rows. On a phone it scrolls sideways; it never turns into cards.</p>
 <div class="pair">
   <div class="panel light"><span class="panel-label">Light</span>
   <div class="table-wrap">
@@ -198,5 +203,6 @@
     </ul>
   </section>
 </div>
+</details>
 </body>
 </html>

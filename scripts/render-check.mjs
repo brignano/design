@@ -5,8 +5,8 @@
 //
 // `npm run check` reads files; it never renders a page. A page can pass every
 // rule and still be unreadable (a class collision once squashed the content
-// guidelines page, live and unnoticed). This opens index.html and every
-// previews/*.html (not previews/wireframes/) at 390px and 1280px, light and
+// guidelines page, live and unnoticed). This opens the pages at the root and every
+// previews/*.html (not previews/wireframes/), its technical part open, at 390px and 1280px, light and
 // dark, and fails on:
 //
 //   1. a console error or an uncaught page error;
@@ -52,7 +52,7 @@ if (!base) {
 }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const pages = ['index.html', ...readdirSync(join(root, 'previews')).filter((f) => f.endsWith('.html')).map((f) => `previews/${f}`)]
+const pages = ['index.html', 'screen.html', 'parts.html', 'use.html', ...readdirSync(join(root, 'previews')).filter((f) => f.endsWith('.html')).map((f) => `previews/${f}?tech=1`)]
   .filter((p) => !only || p.includes(only));
 
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});

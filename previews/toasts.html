@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Toast</title>
+<title>Toasts, brignano design</title>
+<meta name="description" content="A short note that something finished. It goes away by itself.">
 <script src="_site.js"></script>
 <link rel="stylesheet" href="_preview.css">
 <link rel="stylesheet" href="../components.css">
@@ -18,7 +19,12 @@
 </style>
 </head>
 <body>
-<h1>Toast</h1>
+<h1>Toasts</h1>
+<p class="ds-lead">A short note that something finished. It goes away by itself.</p>
+<div class="ds-plain" id="sample"><div class="toast toast-success" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><div class="toast-content"><p class="toast-title">Trip saved</p><p class="toast-body">It’s in your list.</p></div><button type="button" class="btn btn-ghost btn-sm toast-action">Undo</button></div></div><!-- /sample -->
+
+<details class="ds-tech" id="technical">
+<summary>The technical part: every state, the code and the rules</summary>
 <p class="sub">A short note that something happened, at the bottom of the screen. Success goes by itself after 5 seconds; anything that needs you stays until you dismiss it. The buttons below run the script this page documents.</p>
 <div class="pair">
   <div class="panel light"><span class="panel-label">Light</span>
@@ -211,5 +217,6 @@
   }));
   document.getElementById('script-src').textContent = document.getElementById('demo').textContent.trim();
 </script>
+</details>
 </body>
 </html>

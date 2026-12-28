@@ -22,5 +22,5 @@ This file only covers how it works here.
   file stays in the repo as the record of what was agreed.
 
 Files here are not gallery pages: `npm run check` doesn't require them in
-`index.html` or `_site.js`, and they don't need a `.docs` block. They still
+`parts.html` or `_site.js`, and they don't need a `.docs` block. They still
 use tokens only, never a hex.

@@ -4,7 +4,8 @@ name: ui-check
 # on the home page and every preview page. Fails on serious or critical
 # violations and console errors; screenshots are uploaded as an artifact.
 # The page list below is literal (the reusable job takes no globs): when you
-# add a preview page, add it here too.
+# add a preview page, add it here too. ?tech=1 opens a page's technical part,
+# so what is folded away is checked as well.
 on:
   pull_request:
 
@@ -18,51 +19,54 @@ jobs:
       url: http://localhost:4173
       pages: |
         /
+        /screen.html
+        /parts.html
+        /use.html
         /previews/app-shell.html
         /previews/audit.html
         /previews/article.html
-        /previews/buttons.html
-        /previews/cards.html
+        /previews/buttons.html?tech=1
+        /previews/cards.html?tech=1
         /previews/changelog.html
-        /previews/chips.html
-        /previews/choices.html
-        /previews/color.html
+        /previews/chips.html?tech=1
+        /previews/choices.html?tech=1
+        /previews/color.html?tech=1
         /previews/components.html
-        /previews/content.html
-        /previews/diagram.html
-        /previews/dialogs.html
-        /previews/disclosure.html
-        /previews/elevation.html
+        /previews/content.html?tech=1
+        /previews/diagram.html?tech=1
+        /previews/dialogs.html?tech=1
+        /previews/disclosure.html?tech=1
+        /previews/elevation.html?tech=1
         /previews/email.html
         /previews/error.html
-        /previews/feedback.html
-        /previews/fields.html
-        /previews/icons.html
-        /previews/image-viewer.html
-        /previews/kv-stat.html
-        /previews/layout.html
+        /previews/feedback.html?tech=1
+        /previews/fields.html?tech=1
+        /previews/icons.html?tech=1
+        /previews/image-viewer.html?tech=1
+        /previews/kv-stat.html?tech=1
+        /previews/layout.html?tech=1
         /previews/legal.html
-        /previews/loading.html
-        /previews/menus.html
-        /previews/navigation.html
+        /previews/loading.html?tech=1
+        /previews/menus.html?tech=1
+        /previews/navigation.html?tech=1
         /previews/product-media.html
         /previews/product-page-example.html
         /previews/product-page-guidebook.html
         /previews/product-page-sites.html
         /previews/product-page.html
-        /previews/prose.html
-        /previews/select-menu.html
+        /previews/prose.html?tech=1
+        /previews/select-menu.html?tech=1
         /previews/settings.html
-        /previews/site-chrome.html
-        /previews/status.html
-        /previews/table.html
-        /previews/tabs.html
+        /previews/site-chrome.html?tech=1
+        /previews/status.html?tech=1
+        /previews/table.html?tech=1
+        /previews/tabs.html?tech=1
         /previews/theme-brignano-io.html
         /previews/theme-driftwood.html
         /previews/theme-guidebook.html
         /previews/theme-homelab.html
         /previews/theme-sites.html
-        /previews/toasts.html
-        /previews/tooltips.html
-        /previews/type.html
-        /previews/writing.html
+        /previews/toasts.html?tech=1
+        /previews/tooltips.html?tech=1
+        /previews/type.html?tech=1
+        /previews/writing.html?tech=1

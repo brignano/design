@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Select menu</title>
+<title>Select menu, brignano design</title>
+<meta name="description" content="Pick one from a list. It looks the same on every phone and computer.">
 <script src="_site.js"></script>
 <link rel="stylesheet" href="_preview.css">
 <link rel="stylesheet" href="../components.css">
@@ -19,6 +20,11 @@
 </head>
 <body>
 <h1>Select menu</h1>
+<p class="ds-lead">Pick one from a list. It looks the same on every phone and computer.</p>
+<div class="ds-plain" id="sample"><div class="field"><label for="s-plan">Plan</label><button type="button" id="s-plan" class="select-menu" popovertarget="s-plan-list" aria-haspopup="menu"><span class="select-menu-value">Standard</span></button><div class="popover" popover id="s-plan-list"><div class="menu" role="menu"><button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-pick>Pilot</button><button type="button" class="menu-item" role="menuitemradio" aria-checked="true" data-pick>Standard</button><button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-pick>Custom</button></div></div></div></div><!-- /sample -->
+
+<details class="ds-tech" id="technical">
+<summary>The technical part: every state, the code and the rules</summary>
 <p class="sub">The way to pick one option from a list. A button shows the choice and opens a menu of radio items, so the list looks the same on every device. Never a native &lt;select&gt;.</p>
 <div class="pair">
   <div class="panel light" id="l-top"><span class="panel-label">Light</span>
@@ -209,5 +215,6 @@
   </section>
 </div>
 <script src="_select-menu.js"></script>
+</details>
 </body>
 </html>

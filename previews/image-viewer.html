@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Image viewer</title>
+<title>Image viewer, brignano design</title>
+<meta name="description" content="Opens a detailed picture full screen, to zoom and move around.">
 <script src="_site.js"></script>
 <link rel="stylesheet" href="_preview.css">
 <link rel="stylesheet" href="../components.css">
@@ -20,6 +21,11 @@
 </head>
 <body>
 <h1>Image viewer</h1>
+<p class="ds-lead">Opens a detailed picture full screen, to zoom and move around.</p>
+<div class="ds-plain" id="sample"><div class="ds-pic" role="img" aria-label="A picture with a zoom button"><span>Your picture</span><span class="btn btn-sm">Open full screen</span></div></div><!-- /sample -->
+
+<details class="ds-tech" id="technical">
+<summary>The technical part: every state, the code and the rules</summary>
 <p class="sub">A picture too detailed for its column opens full screen. Scroll or pinch to zoom, drag to move, Esc or a press outside the picture to close. Press the picture below to try it.</p>
 <div class="pair">
   <div class="panel light"><span class="panel-label">Light</span>
@@ -127,5 +133,6 @@
   import { zoomable } from '../image-viewer.mjs';
   zoomable(document.querySelectorAll('img[data-zoom]'));
 </script>
+</details>
 </body>
 </html>

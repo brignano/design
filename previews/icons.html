@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Icons</title>
+<title>Icons, brignano design</title>
+<meta name="description" content="One outline set, so they all look drawn by the same hand.">
 <script src="_site.js"></script>
 <link rel="stylesheet" href="_preview.css">
 <link rel="stylesheet" href="../components.css">
@@ -39,8 +40,12 @@
 </head>
 <body>
 <h1>Icons</h1>
-<p class="sub">One outline set on a 24px grid, drawn at a 2px stroke until a kit sets its own, coloured by the text around it. Click an icon to copy its SVG.</p>
+<p class="ds-lead">One outline set, so they all look drawn by the same hand.</p>
+<div class="ds-plain" id="sample"><div class="row ds-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16v.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></div></div><!-- /sample -->
 
+<details class="ds-tech" id="technical">
+<summary>The technical part: every state, the code and the rules</summary>
+<p class="sub">One outline set on a 24px grid, drawn at a 2px stroke until a kit sets its own, coloured by the text around it. Click an icon to copy its SVG.</p>
 <div class="pair">
   <div class="panel light"><span class="panel-label">Light</span>
     <p class="icon-sizes">
@@ -190,5 +195,6 @@
     });
   search.addEventListener('input', show);
 </script>
+</details>
 </body>
 </html>

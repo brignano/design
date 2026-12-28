@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pills, badges and tags</title>
+<title>Status and counts, brignano design</title>
+<meta name="description" content="One word for how a thing is doing, or how many are waiting.">
 <script src="_site.js"></script>
 <link rel="stylesheet" href="_preview.css">
 <link rel="stylesheet" href="../components.css">
@@ -14,7 +15,12 @@
 </style>
 </head>
 <body>
-<h1>Pills, badges and tags</h1>
+<h1>Status and counts</h1>
+<p class="ds-lead">One word for how a thing is doing, or how many are waiting.</p>
+<div class="ds-plain" id="sample"><div class="row"><span class="pill">Draft</span><span class="pill pill-success">Booked</span><span class="pill pill-attention">Deposit due</span><span class="pill pill-danger">Overdue</span></div></div><!-- /sample -->
+
+<details class="ds-tech" id="technical">
+<summary>The technical part: every state, the code and the rules</summary>
 <p class="sub">A pill says what state something is in, in a word. A badge counts. A tag is a filter you can take off. Colour marks a state you would act on, and categories stay neutral.</p>
 <div class="pair">
   <div class="panel light"><span class="panel-label">Light</span>
@@ -97,5 +103,6 @@
     </ul>
   </section>
 </div>
+</details>
 </body>
 </html>

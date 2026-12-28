@@ -4,16 +4,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prose</title>
+<title>Long text, brignano design</title>
+<meta name="description" content="Posts and guides, set so they’re comfortable to read.">
 <script src="_site.js"></script>
 <link rel="stylesheet" href="_preview.css">
 <link rel="stylesheet" href="../components.css">
 <link rel="stylesheet" href="_docs.css">
 </head>
 <body>
-<h1>Prose</h1>
-<p class="sub">Long-form text from Markdown: posts, docs and legal pages. One class on the article; the elements inside are styled for you.</p>
+<h1>Long text</h1>
+<p class="ds-lead">Posts and guides, set so they’re comfortable to read.</p>
+<div class="ds-plain" id="sample"><article class="prose"><h2>Find the real cause</h2><p>The pipeline rebuilt everything, every time. <strong>Most of it</strong> hadn’t changed.</p><ol><li>Note what changed.</li><li>Skip the rest.</li></ol></article></div><!-- /sample -->
 
+<details class="ds-tech" id="technical">
+<summary>The technical part: every state, the code and the rules</summary>
+<p class="sub">Long-form text from Markdown: posts, docs and legal pages. One class on the article; the elements inside are styled for you.</p>
 <div class="pair">
   <div class="panel light"><span class="panel-label">Light</span>
       <template data-compare><article class="prose">
@@ -170,5 +175,6 @@ if (await cache.has(key)) return cache.restore(key);</code></pre>
     </ul>
   </section>
 </div>
+</details>
 </body>
 </html>

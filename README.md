@@ -100,9 +100,12 @@ type scale. Colour is identical across tiers.
 ## Previews
 
 `previews/` holds a page per area — colour, type, elevation, controls, feedback, diagrams,
-status. Each renders its subject twice, once in the viewer's theme and once on a
-forced-dark ground, so drift between the two shows up without toggling anything.
-No build step: open the file.
+status. A part's page opens with one plain line and one live sample; its reference is
+folded into "The technical part" ([ADR-0030](./decisions/0030-plain-first-and-a-look-to-wear.md)),
+and shows the subject on a forced-light and a forced-dark ground, so drift between the
+two shows up without toggling anything. No build step to see them: serve the repo root
+(`python3 -m http.server`). The list on `parts.html` and the search index are written
+from the pages by `npm run search-index`.
 
 Every preview opens with a card marker:
 

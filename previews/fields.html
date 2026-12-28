@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Text fields</title>
+<title>Text fields, brignano design</title>
+<meta name="description" content="Somewhere to type. The label stays in sight, and a mistake says how to fix it.">
 <script src="_site.js"></script>
 <link rel="stylesheet" href="_preview.css">
 <link rel="stylesheet" href="../components.css">
@@ -17,6 +18,11 @@
 </head>
 <body>
 <h1>Text fields</h1>
+<p class="ds-lead">Somewhere to type. The label stays in sight, and a mistake says how to fix it.</p>
+<div class="ds-plain" id="sample"><div class="stack gap-4"><div class="field"><label for="s-mail">Email</label><input id="s-mail" type="email" value="sam@example.com"><p class="field-hint">We only use it to reply.</p></div><div class="field"><label for="s-price">Price</label><div class="field-affix"><span>$</span><input id="s-price" type="text" inputmode="decimal" value="49.00"></div></div></div></div><!-- /sample -->
+
+<details class="ds-tech" id="technical">
+<summary>The technical part: every state, the code and the rules</summary>
 <p class="sub">Label above, hint and error below, state from real attributes: default, focus, filled, invalid and disabled, plus a select menu, affixes and a textarea.</p>
 <div class="pair">
   <div class="panel light"><span class="panel-label">Light</span>
@@ -209,5 +215,6 @@
   </section>
 </div>
 <script src="_select-menu.js"></script>
+</details>
 </body>
 </html>
