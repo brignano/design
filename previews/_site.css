@@ -1,7 +1,7 @@
-/* _site.css — the preview site's chrome, added by _site.js (issue 209): the top
-   bar, the sidebar, the menu drawer, search, previous / next and the status
-   badge. index.html writes its bar and sidebar in these same classes, so the
-   home and every page look the same. Tokens only.
+/* _site.css — the docs site's chrome, added by _site.js (issue 209): the top
+   bar, the Look panel, the list of parts, search, the next step, the footer
+   and the status badge, plus the shape of a part's page (ADR-0030). Tokens
+   only.
 
    Self-contained on purpose: some previews load neither components.css nor
    _preview.css (the product page demos), so nothing here leans on a
@@ -24,7 +24,7 @@
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   font-family: var(--sans); font-size: var(--text-sm); line-height: 1.4;
 }
-.ds-top a, .ds-side a, .ds-drawer a, .ds-pager a { -webkit-tap-highlight-color: transparent; }
+.ds-top a, .ds-side a, .ds-pager a { -webkit-tap-highlight-color: transparent; }
 .ds-brand {
   display: inline-flex; align-items: baseline; gap: var(--space-2);
   padding: 0; color: var(--ink); text-decoration: none; line-height: 1;
@@ -38,30 +38,21 @@
   content: ""; display: inline-block; width: .34em; height: .55em; margin-left: .155em;
   background: var(--mark-current, var(--attention));
 }
-.ds-ver { font-family: var(--mono); font-size: var(--text-xs); color: var(--slate); display: none; }
-@media (min-width: 600px) { .ds-ver { display: inline; } }
-.ds-sections { display: none; gap: var(--space-5); margin-left: var(--space-4); }
-.ds-sections a { color: var(--ink-soft); text-decoration: none; padding: 10px 0; line-height: 1.2; }
+.ds-sections { display: flex; gap: var(--space-5); margin-left: auto; }
+.ds-sections a { display: inline-flex; align-items: center; min-height: 36px; color: var(--ink-soft); text-decoration: none; line-height: 1.2; white-space: nowrap; }
 .ds-sections a:hover { color: var(--ink); }
+.ds-sections a[aria-current] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px var(--ink); }
 
-.ds-menu, .ds-icon-btn {
-  display: inline-flex; align-items: center; justify-content: center; flex: none;
-  width: 40px; height: 40px; margin: 0 calc(-1 * var(--space-2)) 0 calc(-1 * var(--space-2));
-  padding: 0; color: var(--ink); background: transparent; border: 0;
-  border-radius: var(--radius-sm); cursor: pointer;
-}
-.ds-icon-btn { margin: 0; }
-.ds-menu:hover, .ds-icon-btn:hover { background: var(--surface-hover); }
-.ds-menu svg, .ds-icon-btn svg, .ds-find svg, .ds-search-icon svg { width: 20px; height: 20px; flex: none; }
-
-.ds-find {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
-  margin-left: auto; min-width: 40px; min-height: 36px; padding: 0 10px; box-sizing: border-box;
-  font: inherit; color: var(--slate); background: var(--card);
+.ds-find svg, .ds-search-icon svg { width: 20px; height: 20px; flex: none; }
+.ds-find, .ds-lookbtn, .ds-theme {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); flex: none;
+  min-width: 40px; min-height: 36px; padding: 0 10px; box-sizing: border-box;
+  font: inherit; color: var(--ink); background: var(--card); white-space: nowrap;
   border: 1px solid var(--line-control); border-radius: var(--radius-control, var(--radius-sm));
-  cursor: pointer; transition: border-color var(--duration-fast);
+  cursor: pointer; transition: border-color var(--duration-fast), background-color var(--duration-fast);
 }
-.ds-find:hover { border-color: var(--line-strong); color: var(--ink-soft); }
+.ds-find:hover, .ds-lookbtn:hover, .ds-theme:hover { border-color: var(--line-strong); background: var(--surface-hover); }
+.ds-find { color: var(--slate); }
 .ds-find-text, .ds-find .ds-kbd { display: none; }
 .ds-kbd {
   display: inline-block; min-width: 1.6em; padding: .1em .4em; box-sizing: border-box;
@@ -69,41 +60,128 @@
   color: var(--ink-soft); background: var(--card);
   border: 1px solid var(--line-control); border-bottom-width: 2px; border-radius: var(--radius-sm);
 }
-.ds-theme {
-  display: inline-flex; align-items: center; flex: none; min-height: 36px; padding: 0 12px;
-  font: inherit; color: var(--ink); background: transparent;
-  border: 1px solid var(--line-control); border-radius: var(--radius-sm);
-  cursor: pointer; white-space: nowrap; transition: background-color var(--duration-fast);
-}
-.ds-theme:hover { background: var(--surface-hover); }
-/* Mode (issue 212): an icon and a word; under 600px the icon alone,
-   the word still read out (it is visually hidden, not removed). */
-.ds-theme { gap: var(--space-2); padding: 0 10px; justify-content: center; }
+.ds-lookbtn i { width: 14px; height: 14px; border-radius: 50%; background: var(--action); box-shadow: 0 0 0 1px var(--ink); }
 .ds-ico { display: inline-flex; flex: none; }
 .ds-ico svg { width: 16px; height: 16px; }
+/* On a phone the bar keeps the mark, the two links and Look; the full search
+   is one tap away under Parts, which opens it with a button of its own. */
 @media (max-width: 599px) {
-  .ds-theme { min-width: 40px; padding: 0; }
-  .ds-theme .ds-label {
-    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-  }
+  .ds-top { gap: var(--space-4); padding-inline: var(--space-4); }
+  .ds-sections { gap: var(--space-4); }
+  .ds-find, .ds-look-name { display: none; }
 }
-
-/* The home writes an empty slot in its bar for the mode control. */
-[data-site-toggle] { display: inline-flex; flex: none; gap: var(--space-4); }
-@media (max-width: 599px) { [data-site-toggle] { gap: var(--space-3); } }
-
-/* Under 600px the bar keeps the menu, the mark, search and the theme. */
-@media (max-width: 599px) {
-  .ds-top { gap: var(--space-3); padding-inline: var(--space-4); }
-}
+@media (max-width: 359px) { .ds-top, .ds-sections { gap: var(--space-3); } .ds-lookbtn i { display: none; } }
 @media (min-width: 900px) {
-  .ds-chrome .ds-menu { display: none; }
-}
-@media (min-width: 900px) {
-  .ds-sections { display: flex; }
-  .ds-find { min-width: 14rem; justify-content: space-between; }
+  .ds-find { min-width: 11rem; justify-content: space-between; }
   .ds-find-text, .ds-find .ds-kbd { display: inline-block; }
   .ds-find-text { margin-right: auto; }
+}
+
+/* ── The look picker (_looks.js): in the home page, or under the bar ──── */
+.ds-look {
+  position: absolute; right: 0; top: 100%; box-sizing: border-box; width: min(100%, 30rem);
+  max-height: calc(100dvh - 72px); overflow: auto; overscroll-behavior: contain;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  background: var(--card); color: var(--ink); border: 1px solid var(--line-strong); border-top: 0; box-shadow: var(--shadow-3);
+}
+.ds-look[hidden] { display: none; }
+.ds-look > .ds-theme { margin-top: var(--space-4); }
+.ds-pick, .ds-make fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.ds-pick {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; overflow: hidden;
+  background: var(--line-control); border: 1px solid var(--line-control); border-radius: var(--radius-control, var(--radius-sm));
+}
+.ds-pick label, .ds-opts label {
+  position: relative; display: grid; place-items: center; min-width: 0; min-height: 46px; box-sizing: border-box; padding: 4px 6px;
+  background: var(--card); color: var(--ink); font: 500 15px / 1.15 var(--sans); text-align: center; overflow-wrap: anywhere; cursor: pointer;
+}
+.ds-chrome[data-product='driftwood'] :is(.ds-pick, .ds-opts) label { font-size: clamp(11.5px, 3.5vw, 14px); letter-spacing: -.06em; }
+.ds-pick label:hover, .ds-opts label:hover { background: var(--surface-hover); }
+.ds-pick input, .ds-opts input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.ds-pick label:has(:checked), .ds-opts label:has(:checked) { background: var(--action); color: var(--on-action); }
+.ds-pick label:has(:focus-visible), .ds-opts label:has(:focus-visible) { outline: 2px solid var(--action-ink); outline-offset: -4px; }
+.ds-make { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
+.ds-make[hidden] { display: none; }
+.ds-make legend, .ds-make .ds-lab { display: block; padding: 0; margin: 0 0 var(--space-2); font: 600 15px / 1.3 var(--sans); }
+.ds-opts { display: flex; border: 1px solid var(--line-control); border-radius: var(--radius-control, var(--radius-sm)); overflow: hidden; }
+.ds-opts label { flex: 1 1 0; }
+.ds-opts label + label { border-left: 1px solid var(--line-control); }
+.ds-make input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+.ds-make input[type='range']::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; background: var(--rainbow); }
+.ds-make input[type='range']::-moz-range-track { height: 14px; border-radius: 7px; background: var(--rainbow); }
+.ds-make input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -8px; border-radius: 50%; background: var(--action); border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--ink); }
+.ds-make input[type='range']::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--action); border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--ink); }
+
+/* ── A part's page (ADR-0030): the plain part, then the technical one ──── */
+/* Headings wear the look's display face. The house's is the pixel one, kept
+   for eyebrows, so without a look they stay in the text face. */
+.ds-chrome :is(h1.ds-h, h2.ds-h, .ds-main > h1, .ds-main > main > h1, .ds-pager b) {
+  font-family: var(--sans); font-weight: var(--weight-heavy, 700); letter-spacing: -.035em; text-wrap: balance;
+}
+.ds-chrome[data-product] :is(h1.ds-h, h2.ds-h, .ds-main > h1, .ds-main > main > h1, .ds-pager b) {
+  font-family: var(--display); text-transform: var(--display-case, none); font-stretch: var(--display-stretch, normal); letter-spacing: var(--tracking-display, -.03em);
+}
+.ds-chrome :is(.ds-main > h1, .ds-main > main > h1) { font-size: clamp(1.75rem, 5vw, 3rem); line-height: 1.05; margin: 0 0 var(--space-3); overflow-wrap: anywhere; }
+.ds-back { display: none; }
+.ds-lead { margin: 0 0 var(--space-5); max-width: 44ch; color: var(--ink-soft); font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.5; }
+.ds-plain { padding: var(--space-6) 0; border-block: 1px solid var(--line); font-size: var(--text-base); }
+.ds-plain > * { max-width: 620px; }
+.ds-plain > :is(.table-wrap, .ds-bar) { max-width: none; }
+.ds-tech { margin-top: var(--space-7); border-block: 1px solid var(--line); }
+.ds-tech > summary { display: flex; align-items: center; gap: var(--space-3); min-height: 56px; cursor: pointer; font-weight: 600; font-size: var(--text-base); list-style: none; }
+.ds-tech > summary::-webkit-details-marker { display: none; }
+.ds-tech > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 0 6px 0 auto; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ds-tech[open] > summary::after { transform: rotate(-135deg); }
+.ds-tech[open] { padding-bottom: var(--space-7); }
+.ds-house { background: var(--bg); color: var(--ink); font-family: var(--sans); }
+/* A look that is always dark (Driftwood) must not darken the other products
+   shown inside it. */
+:where(.ds-house, .ds-five > div, .ds-compare-cell) { color-scheme: light dark; }
+:where([data-theme='light'] :is(.ds-house, .ds-five > div, .ds-compare-cell)) { color-scheme: light; }
+:where([data-theme='dark'] :is(.ds-house, .ds-five > div, .ds-compare-cell)) { color-scheme: dark; }
+/* Samples that would otherwise float over the page, or need a small drawing. */
+.ds-still.dialog { display: flex; position: static; opacity: 1; transform: none; margin: 0; width: 100%; max-width: 440px; }
+.ds-still.tooltip { position: relative; inset: auto; translate: none; margin: 0; opacity: 1; visibility: visible; display: inline-block; }
+.ds-plain .figure img { width: 100%; height: auto; }
+.ds-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); }
+.ds-bar .btn { margin-left: auto; }
+.ds-bar-links { display: flex; gap: var(--space-4); }
+.ds-bar [aria-current] { font-weight: 600; }
+.ds-sw { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; font-weight: 600; }
+.ds-sw > :first-child { padding: 10px 16px; border-radius: var(--radius-control, var(--radius-sm)); }
+.ds-sw .t { display: inline-flex; gap: 8px; align-items: center; color: var(--c); }
+.ds-sw .t::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--c); }
+.ds-ty p { margin: 6px 0; }
+.ds-ty .ds-ty-h { font: var(--weight-heavy, 700) 1.7rem / 1.1 var(--sans); }
+.ds-chrome[data-product] .ds-ty .ds-ty-h { font-family: var(--display); }
+.ds-ty small { font: 13px / 1.4 var(--mono); color: var(--slate); }
+.ds-ic svg { width: 28px; height: 28px; }
+.ds-ic { gap: 20px; }
+.ds-gaps { display: flex; align-items: flex-end; }
+.ds-gaps i { width: 44px; height: 44px; background: var(--action); }
+.ds-gaps i:nth-child(2) { margin-left: 4px; }
+.ds-gaps i:nth-child(3) { margin-left: 12px; }
+.ds-gaps i:nth-child(4) { margin-left: 28px; }
+.ds-lift { display: flex; flex-wrap: wrap; gap: 20px; }
+.ds-lift > div { padding: 24px 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow-1); }
+.ds-lift > :nth-child(2) { box-shadow: var(--shadow-2); }
+.ds-lift > :nth-child(3) { box-shadow: var(--shadow-3); }
+.ds-plain .toast { width: 100%; max-width: 440px; }
+.ds-plain .progress { width: 100%; display: block; }
+
+/* The same button in five products (buttons.html). */
+.ds-five { display: grid; margin-top: var(--space-4); }
+.ds-five > div { display: flex; align-items: center; gap: var(--space-4); padding: 14px 20px; background: var(--bg); color: var(--ink); font-family: var(--sans); border-top: 1px solid var(--line); }
+.ds-five span { flex: 1; font-family: var(--display); font-weight: var(--weight-heavy, 700); text-transform: var(--display-case, none); font-stretch: var(--display-stretch, normal); font-size: 1.15rem; }
+.ds-five .ds-house span { font-family: var(--sans); text-transform: none; }
+.ds-five-title { margin: var(--space-7) 0 var(--space-1); font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.12; }
+.ds-five-say { margin: 0; color: var(--ink-soft); }
+.ds-five-said { min-height: 1.5em; margin: var(--space-4) 0 0; font-weight: 600; }
+@media (max-width: 899px) { .ds-five { margin-inline: -20px; } }
+@media (min-width: 1240px) {
+  .ds-five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ds-five > div { flex-direction: column; align-items: flex-start; justify-content: space-between; min-height: 190px; padding: 22px 20px; border: 0; box-sizing: border-box; }
+  .ds-five span { flex: none; }
 }
 
 /* Skip link: off screen until focused. */
@@ -125,10 +203,13 @@
 .ds-main [id] { scroll-margin-top: 76px; }
 
 .ds-side { display: none; font-family: var(--sans); font-size: var(--text-sm); line-height: 1.4; }
-/* The sidebar is always there from 900px up, on every page. Below that the
-   menu button in the bar opens the same list as a drawer (nothing to collapse
-   to: a phone has no room for a column, and a rail of icons would hide the
-   page names). */
+/* The list of parts is beside each part's page from 900px up. Below that the
+   "Every part" link at the top of the page goes to parts.html, the same list
+   with a sample of each. */
+@media (max-width: 899px) {
+  .ds-main { padding: var(--space-4) 20px var(--space-7); }
+  .ds-back { display: inline-flex; align-items: center; min-height: 44px; color: var(--action-ink); font-size: var(--text-base); text-decoration: none; }
+}
 @media (min-width: 900px) {
   .ds-layout { grid-template-columns: 12rem minmax(0, 1fr); column-gap: var(--space-5); padding-left: var(--space-5); }
   .ds-layout > .ds-side {
@@ -154,22 +235,13 @@
   .ds-full body > .ds-top { margin-left: calc(-13rem - var(--space-5) - var(--space-5)); }
   .ds-full body > .ds-side { width: 13rem; }
 }
-.ds-side-head {
-  font-family: var(--mono); font-size: var(--text-xs); letter-spacing: .1em; text-transform: uppercase;
-  color: var(--slate); font-weight: 500; margin: var(--space-5) 0 var(--space-2);
-}
+.ds-side-head { margin: var(--space-4) 0 2px; font-size: var(--text-xs); color: var(--slate); }
 .ds-side > .ds-side-head:first-child { margin-top: 0; }
-.ds-side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-left: 1px solid var(--line); }
-.ds-side ul ul { border-left: 0; margin: 2px 0 var(--space-2); }
+.ds-side ul { list-style: none; margin: 0; padding: 0; }
 .ds-side li { margin: 0; padding: 0; }
-.ds-side ul ul a { padding: 4px 10px 4px 22px; font-size: var(--text-xs); }
-/* Calm current marker (issue 206): ink text, semibold, a 2px rule on the left edge, no fill. */
-.ds-side a {
-  display: block; min-height: 24px; box-sizing: border-box; padding: 5px 10px; margin-left: -1.5px; border-left: 2px solid transparent;
-  color: var(--ink-soft); text-decoration: none;
-}
-.ds-side a:hover { color: var(--ink); }
-.ds-side a[aria-current] { color: var(--ink); font-weight: 600; border-left-color: var(--ink); }
+.ds-side a { display: block; min-height: 24px; box-sizing: border-box; padding: 4px 0; color: var(--ink-soft); text-decoration: none; }
+.ds-side a:hover { text-decoration: underline; }
+.ds-side a[aria-current] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px var(--action); }
 
 /* A link that leaves the site: a small arrow after it (the issue 207 mark). */
 .ds-external::after { /* the same icon as components.css .link-external (issue 207) */
@@ -183,35 +255,15 @@
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* ── Menu drawer (narrow screens, and the template demos) ─────────────── */
-.ds-drawer, .ds-search {
-  box-sizing: border-box; padding: 0; color: var(--ink); background: var(--card);
-  border: 1px solid var(--line); font-family: var(--sans); font-size: var(--text-sm); line-height: 1.4;
-}
-.ds-drawer::backdrop, .ds-search::backdrop { background: var(--scrim); }
-.ds-drawer {
-  width: min(20rem, 100% - 3rem); max-width: none; height: 100dvh; max-height: none;
-  margin: 0 auto 0 0; border-width: 0 1px 0 0; overflow-y: auto; overscroll-behavior: contain;
-  padding: 0 var(--space-4) var(--space-7);
-}
-.ds-drawer[open] { display: block; }
-.ds-drawer-head {
-  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between;
-  margin: 0 calc(-1 * var(--space-4)) var(--space-4); padding: 6px var(--space-4);
-  background: var(--card); border-bottom: 1px solid var(--line);
-}
-.ds-drawer .ds-side { display: block; }
-@media (prefers-reduced-motion: no-preference) {
-  .ds-drawer[open] { animation: ds-drawer-in var(--duration-fast) var(--ease); }
-}
-@keyframes ds-drawer-in { from { transform: translateX(-100%); } }
-
 /* ── Search ───────────────────────────────────────────────────────────── */
 .ds-search {
+  box-sizing: border-box; padding: 0; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); font-family: var(--sans); font-size: var(--text-sm); line-height: 1.4;
   width: min(40rem, 100% - 2 * var(--space-4)); max-width: none;
   max-height: min(36rem, 100dvh - 2 * var(--space-7)); margin: 10dvh auto auto;
   border-radius: var(--radius-lg); box-shadow: var(--shadow-3); overflow: hidden;
 }
+.ds-search::backdrop { background: var(--scrim); }
 .ds-search[open] { display: flex; flex-direction: column; }
 .ds-search-bar {
   display: flex; align-items: center; gap: var(--space-3); flex: none;
@@ -293,48 +345,48 @@
 .ds-compare-body { display: flex; flex-direction: column; gap: 16px; min-width: 0; overflow-x: auto; }
 @media (pointer: coarse) { .ds-compare-link { min-height: 44px; display: inline-flex; align-items: center; } }
 
-/* ── Previous / next, at the end of each page ─────────────────────────── */
-.ds-pager {
-  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);
-  margin: var(--space-8) 0 0; padding-top: var(--space-5); border-top: 1px solid var(--line);
-  font-family: var(--sans); font-size: var(--text-sm);
-}
-.ds-full .ds-pager { max-width: 1280px; margin: 0 auto; padding: var(--space-5); }
+/* ── The next step, across the foot of every page, and the footer ─────── */
+.ds-pager { background: var(--action); color: var(--on-action); font-family: var(--sans); }
 .ds-pager a {
-  display: grid; gap: 2px; padding: var(--space-3) var(--space-4); text-decoration: none;
-  color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-card, var(--radius-sm));
-  transition: border-color var(--duration-fast);
+  display: flex; align-items: center; gap: var(--space-4); box-sizing: border-box; min-height: 112px; max-width: 1160px; margin: 0 auto;
+  padding: 22px 20px; color: inherit; text-decoration: none;
 }
-.ds-pager a:hover { border-color: var(--line-strong); }
-.ds-pager span { color: var(--ink-soft); font-size: var(--text-xs); }
-.ds-pager b { font-weight: 600; }
-.ds-next { grid-column: 2; text-align: right; }
+.ds-pager span { flex: 1; min-width: 0; }
+.ds-pager small { display: block; font-size: 15px; }
+.ds-pager b { display: block; font-size: clamp(1.25rem, 2.8vw, 1.8rem); line-height: 1.15; }
+.ds-pager i { flex: none; font-size: 1.6rem; font-style: normal; }
+.ds-pager a:hover b { text-decoration: underline; }
+.ds-foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-5); box-sizing: border-box; max-width: 1160px; margin: 0 auto;
+  padding: var(--space-4) 20px var(--space-6); font-family: var(--sans); font-size: var(--text-sm);
+}
+.ds-foot a { color: var(--ink-soft); padding-block: 6px; }
+.ds-foot .ds-theme { margin-left: auto; }
 
 /* ── Focus, touch, motion, forced colours ─────────────────────────────── */
 .ds-top a:focus-visible, .ds-top button:focus-visible, .ds-side a:focus-visible,
-.ds-drawer a:focus-visible, .ds-drawer button:focus-visible, .ds-pager a:focus-visible,
-.ds-esc:focus-visible {
+.ds-foot :focus-visible, .ds-tech > summary:focus-visible, .ds-back:focus-visible, .ds-esc:focus-visible {
   outline: 2px solid var(--action-ink); outline-offset: 2px;
 }
+.ds-pager a:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
 @media (pointer: coarse) {
-  .ds-sections a, .ds-pager a { min-height: 44px; box-sizing: border-box; }
+  .ds-sections a { min-height: 44px; }
+  .ds-foot a { display: inline-flex; align-items: center; min-height: 44px; }
   .ds-brand { min-height: 44px; align-items: center; }
-  .ds-menu, .ds-icon-btn, .ds-find, .ds-theme, .ds-esc { min-height: 44px; min-width: 44px; }
+  .ds-find, .ds-lookbtn, .ds-theme, .ds-esc { min-height: 44px; min-width: 44px; }
   .ds-side a { min-height: 44px; display: flex; align-items: center; box-sizing: border-box; }
   .ds-hit { min-height: 44px; align-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ds-theme, .ds-find, .ds-pager a { transition: none; }
+  .ds-theme, .ds-find, .ds-lookbtn { transition: none; }
 }
 @media (forced-colors: active) {
   .ds-hit[aria-selected="true"] { outline: 2px solid Highlight; }
-  .ds-side a[aria-current] { border-left-color: Highlight; }
 }
 
 /* Status badge (#86): stable, beta or planned. _site.js puts one after each
-   page's h1 from <html data-status>; index.html cards carry the same badge,
-   and npm run check keeps the two in step. The word carries the meaning;
-   the wash only repeats it. */
+   page's h1, or at the top of its technical part, from <html data-status>.
+   The word carries the meaning; the wash only repeats it. */
 .site-status {
   display: inline-flex;
   align-items: center;

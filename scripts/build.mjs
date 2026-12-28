@@ -129,6 +129,18 @@ export function theme(name, source, rootTokens, kitTokens) {
   return `${BANNER(`themes/${name}.theme and tokens/kits/${t.kit}.json`)}\n/* ${name}.theme\n\n${head} */\n${selector} {\n${lines.join('\n')}\n}${again(selector, new Set(all.keys()), rootTokens, 'theme')}\n`;
 }
 
+// For the docs site only, not in the package's `files`: a visitor can put a
+// product's look on the whole page. Each theme again under
+// :root[data-product], which beats tokens.css wherever it loads; and the
+// house look as `.ds-house`, for the few places that must keep showing it
+// (the first cell of "in five products", the colour page).
+const looks = (rootTokens) => [
+  BANNER('tokens/*.json and themes/*.theme'),
+  ...THEMES.filter((n) => n !== 'receipts').map((n) => theme(n, read(`themes/${n}.theme`), rootTokens)
+    .replace(/\/\*[\s\S]*?\*\/\n*/g, '').replaceAll(`[data-product='${n}']`, `:root[data-product='${n}']`).trim()),
+  `.ds-house {\n${[...rootTokens].map(([n, v]) => `  --${n}: ${v};`).join('\n')}\n}`,
+].join('\n') + '\n';
+
 // Names that changed in 0.14. The old one still works, pointing at the new.
 function aliases() {
   const out = [];
@@ -216,6 +228,7 @@ export function build() {
     ...Object.fromEntries(KITS.map((k) => [`kits/${k}.css`, kit(k, rootTokens)])),
     ...Object.fromEntries(THEMES.map((n) => [`themes/${n}.css`, theme(n, read(`themes/${n}.theme`), rootTokens)])),
     'tokens.css': tokens,
+    'previews/_looks.css': looks(rootTokens),
     'tokens.chart.css': BANNER('tokens/chart.json') + '\n' + groups('chart').map(rule).join('\n\n') + '\n',
     'tailwind.css': tailwind(known),
     'tokens/names.d.ts': names(),

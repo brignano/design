@@ -2,6 +2,9 @@
 <!-- Every page on design.brignano.io. scripts/check.mjs keeps it in step with previews/. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://design.brignano.io/</loc></url>
+  <url><loc>https://design.brignano.io/screen.html</loc></url>
+  <url><loc>https://design.brignano.io/parts.html</loc></url>
+  <url><loc>https://design.brignano.io/use.html</loc></url>
   <url><loc>https://design.brignano.io/previews/app-shell.html</loc></url>
   <url><loc>https://design.brignano.io/previews/article.html</loc></url>
   <url><loc>https://design.brignano.io/previews/audit.html</loc></url>

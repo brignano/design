@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use it, brignano design</title>
+<meta name="description" content="It is free. Make a look with no code, or install the design system in your project with one command.">
+<link rel="canonical" href="https://design.brignano.io/use.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/tile-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="brignano design">
+<meta property="og:url" content="https://design.brignano.io/use.html">
+<meta property="og:title" content="Use it, brignano design">
+<meta property="og:description" content="It is free. Make a look with no code, or install the design system in your project with one command.">
+<meta property="og:image" content="https://design.brignano.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="brignano design: one set of parts, five product themes, light and dark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Use it, brignano design">
+<meta name="twitter:description" content="It is free. Make a look with no code, or install the design system in your project with one command.">
+<meta name="twitter:image" content="https://design.brignano.io/og.png">
+<script src="previews/_site.js"></script>
+<link rel="stylesheet" href="previews/_preview.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="previews/_root.css">
+</head>
+<body class="ds-root">
+<main class="ds-wrap" id="ds-main">
+  <h1 class="ds-h">Make it yours</h1>
+  <p class="ds-lead">It’s free. Start with a look, or go straight to the code.</p>
+  <h2 class="ds-h">No code</h2>
+  <p class="ds-lead">Pick a colour, a background, headings and corners, and watch a whole screen follow.</p>
+  <p><a class="btn btn-primary" href="index.html#yours">Make a look</a></p>
+  <h2 class="ds-h">In your project</h2>
+  <p class="ds-lead">One install, two lines, any framework.</p>
+  <div class="row"><pre>npm install @brignano/design</pre><button type="button" class="btn" id="copy">Copy</button></div>
+  <details class="ds-tech"><summary>The technical part: set it up</summary>
+    <p>Version <span>v0.23.0</span>. Plain CSS, no framework needed. There’s a bridge for Tailwind, and <a href="previews/audit.html">a check for your build</a> that fails when a colour isn’t from the system.</p>
+    <pre>@import "@brignano/design/tokens.css";
+@import "@brignano/design/components.css";</pre>
+    <ul class="links">
+      <li><a href="previews/components.html">Rules every part follows</a></li>
+      <li><a class="ds-external" href="https://github.com/brignano/design/blob/main/DESIGN.md" target="_blank" rel="noopener">The full rules<span class="ds-hidden"> (opens in a new tab)</span></a></li>
+      <li><a class="ds-external" href="https://github.com/brignano/design/tree/main/decisions" target="_blank" rel="noopener">Why each was decided<span class="ds-hidden"> (opens in a new tab)</span></a></li>
+      <li><a class="ds-external" href="https://github.com/brignano/design/releases" target="_blank" rel="noopener">What changed in each version<span class="ds-hidden"> (opens in a new tab)</span></a></li>
+    </ul>
+  </details>
+</main>
+<script>
+document.getElementById('copy').addEventListener('click', (e) => {
+  import('./previews/_looks.js').then(({ copy }) => copy(e.target, 'npm install @brignano/design'));
+});
+</script>
+</body>
+</html>

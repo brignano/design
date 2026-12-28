@@ -10,6 +10,7 @@
             font-size: var(--text-sm); line-height: 1.6; }
 .docs ul { margin: 0; padding-left: var(--space-5); color: var(--ink-soft); }
 .docs li { margin: 0 0 var(--space-1); }
+.docs :is(li, p) { overflow-wrap: break-word; } /* a long class name on a narrow phone */
 .docs code, .pair code { font-family: var(--mono); font-size: .92em; }
 .docs .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
 @media (max-width: 700px) { .docs .two { grid-template-columns: 1fr; } }

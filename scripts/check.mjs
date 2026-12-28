@@ -10,10 +10,10 @@
 //      or a value repeated to honour that rule has drifted from its source;
 //   4. a colour family leaves its hue: the neutral ramp 286°, cobalt 256°;
 //   5. a hex literal appears outside the token files (product-page.css,
-//      the previews and index.html included);
-//   6. index.html, the hosted preview site's landing page, misses a preview;
+//      the previews and the pages at the root included);
+//   6. parts.html, the hosted site's list of every part, misses a preview;
 //   7. a preview skips the shared header script, previews/_site.js lists the
-//      pages differently from the files, or index.html orders them differently;
+//      pages differently from the files, or parts.html orders them differently;
 //   8. a class defined in components.css or templates/*.css appears on no
 //      preview page (DESIGN.md §14: if it isn't shown, it isn't reviewed).
 //      Their rules that set both a text colour and a background from tokens
@@ -23,8 +23,7 @@
 //      resolve to a light-theme value, or carries a hex of its own;
 //  10. a component or template page misses part of the docs shape (#86):
 //      data-status on <html>, and .docs sections tagged data-doc="usage"
-//      (with a snippet), "use-when", "dont-use" and "a11y"; or its card on
-//      index.html shows a different status;
+//      (with a snippet), "use-when", "dont-use" and "a11y";
 //  11. icons/ and the icon list on previews/icons.html disagree, an icon's
 //      name isn't lower-case kebab, or an icon leaves the set's shape: a
 //      fill or stroke other than none or currentColor, any style= or color=,
@@ -45,16 +44,18 @@
 //  17. the theme generator's gate lets through a pair just under its floor,
 //      the build writes a theme the gate faults, or any hue on any kit and
 //      ground produces a theme that misses a floor.
-//  18. previews/_search.js, the preview site's search index (#209), is not
-//      exactly what scripts/search-index.mjs makes from the pages (it is
+//  18. previews/_search.js, the preview site's search index (#209), or the
+//      list in parts.html is not exactly what scripts/search-index.mjs makes from the pages (it is
 //      generated: change a page, then `npm run search-index`).
 //  16. a kit (kits/*.css) or a product's theme (themes/*.css; ADR-0019) misses
 //      a contrast floor in either scheme,
 //      sets a name :root doesn't define, lets a wash drift from the colour it
 //      mixes, or uses one hue for both "you can act on this" and "settled".
-//  19. index.html shows a version other than the newest releases/v*.md, or
-//      sitemap.xml doesn't list exactly the home page and every preview
-//      (issues 230, 231).
+//  19. use.html shows a version other than the newest releases/v*.md, or
+//      sitemap.xml doesn't list exactly the pages at the root and every preview
+//      (issues 230, 231);
+//  20. a part's page doesn't open with one plain line and one live sample,
+//      the rest folded into "The technical part" (ADR-0030).
 //
 // No dependencies on purpose: the package has none, and a check that needs an
 // install is a check that stops being run.
@@ -64,7 +65,7 @@ import { hex, toHex, resolve } from './colour.mjs';
 import { TOKEN, resolveLight } from './email-tokens.mjs';
 import { controls } from './controls.mjs';
 import { build, rootTokenMap, theme as buildTheme } from './build.mjs';
-import { searchIndex } from './search-index.mjs';
+import { partsPage, searchIndex } from './search-index.mjs';
 import { derive, gate, parse } from './theme.mjs';
 import { ICON_STYLE } from './icons.mjs';
 
@@ -460,7 +461,9 @@ scan('previews/_preview.css', read('previews/_preview.css'));
 scan('previews/_site.css', read('previews/_site.css'));
 const previews = readdirSync(new URL('previews/', root)).filter((f) => f.endsWith('.html'));
 for (const f of previews) scan(`previews/${f}`, read(`previews/${f}`));
-scan('index.html', read('index.html'));
+const ROOT_PAGES = ['index.html', 'screen.html', 'parts.html', 'use.html'];
+scan('previews/_root.css', read('previews/_root.css'));
+for (const f of ROOT_PAGES) scan(f, read(f));
 scan('templates/email.html', read('templates/email.html'));
 
 // ── 9. The email's colour tokens resolve ─────────────────────────────────────
@@ -468,16 +471,16 @@ for (const [, name] of read('templates/email.html').matchAll(TOKEN)) {
   try { resolveLight(name); } catch (e) { fail(`email: ${e.message}`); }
 }
 
-// ── 6. The hosted index links every preview ──────────────────────────────────
-// index.html is the landing page of the preview site (wrangler.jsonc); a
-// preview it doesn't list is one nobody finds from a PR link.
-const index = read('index.html');
+// ── 6. The hosted list links every preview ───────────────────────────────────
+// parts.html lists every part of the hosted site (wrangler.jsonc); a preview
+// it doesn't list is one nobody finds.
+const index = read('parts.html');
 for (const f of previews)
-  if (!index.includes(`href="previews/${f}"`)) fail(`index.html does not link previews/${f}`);
+  if (!index.includes(`href="previews/${f}"`)) fail(`parts.html does not link previews/${f}`);
 
 // ── 7. One script, one page order ────────────────────────────────────────────
-// previews/_site.js holds the order the header's previous/next links follow;
-// index.html must list the same order, and every preview must load the script.
+// previews/_site.js holds the order the next step at the foot of a page follows;
+// parts.html must list the same order, and every preview must load the script.
 for (const f of previews)
   if (!read(`previews/${f}`).includes('<script src="_site.js"></script>'))
     fail(`previews/${f} does not load <script src="_site.js"></script>`);
@@ -490,11 +493,23 @@ for (const p of new Set(pages))
   if (!previews.includes(p)) fail(`previews/_site.js PAGES lists ${p}, which is not in previews/`);
 const indexOrder = [...index.matchAll(/href="previews\/([\w-]+\.html)"/g)].map((m) => m[1]);
 if (indexOrder.join() !== pages.join())
-  fail(`order: index.html links\n    ${indexOrder.join(', ')}\n  but previews/_site.js PAGES is\n    ${pages.join(', ')}`);
+  fail(`order: parts.html links\n    ${indexOrder.join(', ')}\n  but previews/_site.js PAGES is\n    ${pages.join(', ')}`);
 
 // ── 18. The search index matches the pages ──────────────────────────────────
 if (!existsSync(new URL('previews/_search.js', root)) || read('previews/_search.js') !== searchIndex())
   fail('previews/_search.js is out of date with the pages: run `npm run search-index`');
+if (index !== partsPage()) fail('the list in parts.html is out of date with the pages: run `npm run search-index`');
+
+// ── 20. Every part opens in plain words (ADR-0030) ──────────────────────────
+// A part's page is one plain line and one live sample, then everything else
+// folded into "The technical part".
+for (const f of previews) {
+  const html = read(`previews/${f}`);
+  if (!/, '(controls|feedback|overlays|data|navigation|foundations)'\]/.test(read('previews/_site.js').match(new RegExp(`\\['${f.replace('.', '\\.')}'.*`))?.[0] ?? '')) continue;
+  if (!/<p class="ds-lead">[^<]+<\/p>/.test(html)) fail(`previews/${f}: no plain line (<p class="ds-lead">) under the heading`);
+  if (!/<div class="ds-plain" id="sample">[\s\S]+?<\/div><!-- \/sample -->/.test(html)) fail(`previews/${f}: no live sample (<div class="ds-plain" id="sample">…</div><!-- /sample -->)`);
+  if (!html.includes('<details class="ds-tech"')) fail(`previews/${f}: the rest of the page belongs in <details class="ds-tech">`);
+}
 
 // ── 8. Every component class is on a preview page ───────────────────────────
 const shown = new Set();
@@ -517,20 +532,14 @@ const NOT_DOCS = new Set(['color.html', 'type.html', 'elevation.html', 'componen
   'theme-guidebook.html']);
 const STATUSES = ['stable', 'beta', 'planned'];
 const DOCS = { usage: 'Use it', 'use-when': 'Use when', 'dont-use': "Don't use when", a11y: 'Accessibility' };
-const cardStatus = new Map(
-  [...index.matchAll(/<a class="gallery-card" href="previews\/([\w-]+\.html)">([\s\S]*?)<\/a>/g)]
-    .map(([, f, body]) => [f, body.match(/data-status="([\w-]+)"/)?.[1]]));
 for (const f of previews) {
   const html = read(`previews/${f}`);
   const status = html.match(/<html[^>]*\sdata-status="([\w-]+)"/)?.[1];
   if (NOT_DOCS.has(f)) {
     if (status) fail(`previews/${f}: a foundation or product-page example carries data-status; drop it or take it off the exempt list`);
-    if (cardStatus.get(f)) fail(`index.html: the card for previews/${f} shows a status, but the page is exempt`);
     continue;
   }
   if (!STATUSES.includes(status)) { fail(`previews/${f}: <html> needs data-status="${STATUSES.join('|')}"`); continue; }
-  if (cardStatus.get(f) !== status)
-    fail(`index.html: the card for previews/${f} shows status ${cardStatus.get(f) ?? 'none'}, but the page says ${status}`);
   // Comments and escaped snippets can't stand in for a section: strip
   // comments, then match the attribute only on a real <section> tag.
   const page = html.replace(/<!--[\s\S]*?-->/g, '');
@@ -800,16 +809,16 @@ try {
   fail(`build: ${e.message}`);
 }
 
-// ── 19. The landing page's version and the sitemap stay current ─────────────
+// ── 19. The version on use.html and the sitemap stay current ─────────────
 {
   const cmp = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
   const newest = readdirSync(new URL('releases/', root)).map((f) => f.match(/^v(\d+\.\d+\.\d+)\.md$/)?.[1]).filter(Boolean).sort(cmp).at(-1);
-  const shown = [...read('index.html').matchAll(/>v(\d+\.\d+\.\d+)</g)].map((m) => m[1]);
-  if (!shown.length) fail('index.html: no version badge found');
-  for (const v of shown) if (v !== newest) fail(`index.html shows v${v}; the newest release is v${newest}`);
-  const want = ['https://design.brignano.io/', ...readdirSync(new URL('previews/', root)).filter((f) => f.endsWith('.html')).sort().map((f) => `https://design.brignano.io/previews/${f}`)];
+  const shown = [...read('use.html').matchAll(/>v(\d+\.\d+\.\d+)</g)].map((m) => m[1]);
+  if (!shown.length) fail('use.html: no version found');
+  for (const v of shown) if (v !== newest) fail(`use.html shows v${v}; the newest release is v${newest}`);
+  const want = ['https://design.brignano.io/', ...ROOT_PAGES.slice(1).map((f) => `https://design.brignano.io/${f}`), ...readdirSync(new URL('previews/', root)).filter((f) => f.endsWith('.html')).sort().map((f) => `https://design.brignano.io/previews/${f}`)];
   const have = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  if (want.join('\n') !== have.join('\n')) fail('sitemap.xml does not list exactly the home page and every preview, in file order');
+  if (want.join('\n') !== have.join('\n')) fail('sitemap.xml does not list exactly the home page, the other root pages and every preview, in file order');
 }
 
 if (failures.length) {

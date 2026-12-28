@@ -1,4 +1,4 @@
-// Hosts index.html and previews/ as a static-assets Worker. No Worker code.
+// Hosts the pages at the root and previews/ as a static-assets Worker. No Worker code.
 // Workers Builds (connected in the Cloudflare dashboard) deploys main and
 // uploads a version per PR push; the Cloudflare GitHub app comments that
 // preview URL on the PR.

@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dialog and sheet</title>
+<title>Dialogs, brignano design</title>
+<meta name="description" content="Stops you for one short decision, then gets out of the way.">
 <script src="_site.js"></script>
 <link rel="stylesheet" href="_preview.css">
 <link rel="stylesheet" href="../components.css">
@@ -19,7 +20,12 @@
 </style>
 </head>
 <body>
-<h1>Dialog and sheet</h1>
+<h1>Dialogs</h1>
+<p class="ds-lead">Stops you for one short decision, then gets out of the way.</p>
+<div class="ds-plain" id="sample"><div class="dialog ds-still"><div class="dialog-header"><p class="dialog-title">Delete this trip?</p></div><div class="dialog-body"><p>The plan and notes go too. This can’t be undone.</p></div><div class="dialog-footer"><button type="button" class="btn">Keep trip</button><button type="button" class="btn btn-danger">Delete trip</button></div></div></div><!-- /sample -->
+
+<details class="ds-tech" id="technical">
+<summary>The technical part: every state, the code and the rules</summary>
 <p class="sub">Native &lt;dialog&gt; with showModal(): the page behind goes inert, Esc closes it and focus goes back to the button that opened it. A sheet comes in from the right on a wide screen and from the bottom on a phone. Opening and closing take 150ms, and are instant with reduced motion (ADR-0013).</p>
 <div class="pair">
   <div class="panel light"><span class="panel-label">Light</span>
@@ -184,5 +190,6 @@
       b.addEventListener('click', () => document.getElementById(b.getAttribute('commandfor')).showModal()));
   }
 </script>
+</details>
 </body>
 </html>

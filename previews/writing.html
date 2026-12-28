@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Content guidelines</title>
+<title>Words, brignano design</title>
+<meta name="description" content="How a button, an error or an empty page should be worded.">
 <script src="_site.js"></script>
 <link rel="stylesheet" href="_preview.css">
 <link rel="stylesheet" href="../components.css">
@@ -37,7 +38,12 @@
 </head>
 <body>
 <main>
-<h1>Content guidelines</h1>
+<h1>Words</h1>
+<p class="ds-lead">How a button, an error or an empty page should be worded.</p>
+<div class="ds-plain" id="sample"><div class="stack gap-2"><p style="margin:0"><s>Error 422: invalid input</s></p><p style="margin:0"><b>That email is missing an @.</b></p></div></div><!-- /sample -->
+
+<details class="ds-tech" id="technical">
+<summary>The technical part: every state, the code and the rules</summary>
 <p class="sub">How a brignano product words things: one rule, one do and one don't each. English only for now; marketing copy follows the product page brief.</p>
 <nav aria-label="Rules">
   <ul class="rules-toc">
@@ -160,6 +166,7 @@
     <div class="ex ex-dont"><p class="ex-label"><svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>Don't</p><p class="ex-quote">Oops! Something went wrong!! Simply refresh.</p></div>
   </div>
 </section>
+</details>
 </main>
 </body>
 </html>

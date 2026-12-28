@@ -1,0 +1,92 @@
+/* _root.css — the four pages at the root of the docs site: home, a whole
+   screen, every part, use it (ADR-0030). The chrome is _site.css. */
+body.ds-root { padding: 0; font-size: var(--text-base); }
+.ds-wrap { box-sizing: border-box; max-width: 1160px; margin: 0 auto; padding: 28px 20px 44px; }
+.ds-wrap h1.ds-h { margin: 0; font-size: clamp(2rem, 5.6vw, 3.75rem); line-height: 1.02; }
+.ds-wrap .ds-lead { margin: 10px 0 18px; }
+.ds-wrap h2.ds-h { margin: 40px 0 0; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.12; }
+.ds-wrap a:not(.btn) { color: var(--action-ink); }
+#look-dock { scroll-margin-top: 72px; min-height: 94px; }
+@media (min-width: 820px) {
+  #look-dock { min-height: 48px; }
+  #look-dock .ds-pick { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 820px; }
+}
+@media (min-width: 620px) { #look-dock .ds-make:not([hidden]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 28px; max-width: 820px; } }
+
+/* The sample screen, and what it says about itself. */
+.live { display: grid; gap: 24px; margin-top: 20px; }
+@media (min-width: 900px) { .live { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; } }
+.app { container-type: inline-size; min-height: 480px; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); font-size: 15px; }
+.demo-bar { display: flex; align-items: center; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.demo-brand, .demo-h { font-family: var(--display); font-weight: var(--weight-heavy, 700); text-transform: var(--display-case, none); font-stretch: var(--display-stretch, normal); }
+html:not([data-product]) :is(.demo-brand, .demo-h) { font-family: var(--sans); text-transform: none; letter-spacing: -.035em; }
+.demo-tabs { display: none; gap: 2px; font-size: 14px; color: var(--ink-soft); }
+.demo-tabs span { padding: 6px 10px; border-radius: var(--radius-sm); }
+.demo-tabs .on { background: var(--surface-active); color: var(--ink); }
+.demo-bar .btn { margin-left: auto; white-space: nowrap; }
+.demo-body { display: grid; gap: 16px; padding: 16px; }
+.demo-body > * { min-width: 0; }
+.demo-head .eyebrow { margin: 0 0 4px; }
+.demo-h { margin: 0; font-size: clamp(1.35rem, 4.4cqi, 2rem); line-height: 1.08; text-wrap: balance; }
+.demo-nums { display: flex; margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); }
+.demo-nums li { flex: 1; padding: 10px 12px; }
+.demo-nums li + li { border-left: 1px solid var(--line); }
+.demo-nums li:first-child { padding-left: 0; }
+.demo-nums b { display: block; font-size: 1.3rem; font-weight: 600; }
+.demo-nums span { font-size: 13px; color: var(--slate); }
+.app table { width: 100%; font-size: 14px; }
+.app .msg { border-radius: min(var(--radius-card), 12px); }
+@media (max-width: 359px) { .app .table :is(th, td) { padding-inline: 4px; } .app .demo-body { padding: 12px; } .app .pill { padding-inline: 4px; } }
+@container (min-width: 600px) { .demo-tabs { display: flex; } }
+.why h2.ds-h { margin: 0; font-size: 1.4rem; line-height: 1.15; }
+.why p { margin: 8px 0 12px; color: var(--ink-soft); }
+.why b { color: var(--ink); }
+.ds-wrap .why pre { margin: 0 0 16px; }
+.ds-wrap pre { margin: 0; padding-left: 14px; border-left: 3px solid var(--action); font: 14px / 1.75 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.ds-wrap .row { gap: 12px 20px; }
+.ds-wrap .ds-tech > :not(summary) { margin: 0 0 14px; max-width: 64ch; }
+.links { padding: 0; list-style: none; }
+.links a { display: inline-block; padding-block: 6px; }
+
+/* A whole screen: tap a part of it, or use the buttons under it. */
+.tap [data-part] { cursor: pointer; border-radius: 4px; }
+.tap [data-part]:hover { outline: 2px dashed var(--action-ink); outline-offset: 3px; }
+.tap [data-part].on { outline: 3px solid var(--action-ink); outline-offset: 3px; }
+.keys { display: flex; flex-wrap: wrap; gap: 8px; }
+.keys [aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+@media (min-width: 900px) { .keys { grid-column: 1; } .live:has(.tap) .why { grid-column: 2; grid-row: 1 / span 2; } }
+@media (max-width: 899px) {
+  /* What you tapped is answered at the foot of the screen, always in sight. */
+  .live:has(.tap) .why { position: sticky; bottom: 0; padding: 14px 0 12px; background: var(--bg); border-top: 2px solid var(--ink); }
+  .live:has(.tap) .why p { margin: 4px 0 6px; }
+}
+
+/* Every part, one row each. */
+.find { max-width: 420px; }
+.deeper { margin: 10px 0 0; }
+@media (min-width: 600px) { .deeper { display: none; } #none:not([hidden]) + .deeper { display: block; } }
+.grp { scroll-margin-top: 72px; }
+.grp h2.ds-h { margin: 32px 0 6px; font-size: 1.25rem; }
+.grp ul { list-style: none; margin: 0; padding: 0; }
+.grp [hidden], .grp[hidden] { display: none; }
+.item { position: relative; display: grid; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.item > a { display: block; color: var(--ink); text-decoration: none; }
+.ds-wrap .item > a { color: var(--ink); }
+.item > a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.item > a:focus-visible { outline: 0; }
+.item:has(> a:focus-visible) { outline: 2px solid var(--action-ink); outline-offset: 2px; }
+.item b { font-size: 1.05rem; }
+.item span { display: block; color: var(--ink-soft); }
+.item:hover b { text-decoration: underline; }
+.item .mini { display: none; }
+.item .mini span { color: revert-layer; display: revert-layer; }
+.short li { border-top: 1px solid var(--line); }
+.short a { display: flex; align-items: center; min-height: 52px; }
+.later a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 820px) {
+  .item { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; min-height: 112px; }
+  .item .mini { display: block; max-height: 220px; overflow: hidden; }
+  .short ul { columns: 2; column-gap: 48px; }
+  .short li { break-inside: avoid; }
+}
+@media (pointer: coarse) { .ds-root .btn { min-height: 44px; } .links a { min-height: 44px; display: inline-flex; align-items: center; } }

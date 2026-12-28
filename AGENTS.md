@@ -18,6 +18,12 @@ see its README and `_template.html`.
 Reviews keep catching the same gaps. Check each before opening a PR that
 touches `components.css` or `templates/*.css`:
 
+- **Plain first (ADR-0030).** A part's page opens with its everyday name, one
+  plain line (`.ds-lead`) and one live sample (`.ds-plain`); everything else goes
+  in `<details class="ds-tech">`. Add the page to `PAGES` in `previews/_site.js`,
+  then run `npm run search-index`, which writes `parts.html` and the search index.
+- **Every look.** A visitor can put any product's theme, or their own, on the
+  whole site. Try the page in Driftwood (always dark, wide type) at 320px.
 - **44px on coarse pointers.** Every interactive element (link, button,
   `summary`, tab, sort control) reaches 44px under `@media (pointer: coarse)`,
   as DESIGN.md §10 requires. The one exception §10 names: a control whose shape

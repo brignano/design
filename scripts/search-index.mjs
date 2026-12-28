@@ -1,12 +1,14 @@
-// search-index.mjs — the index behind the preview site's search (#209).
+// search-index.mjs — the search index, and the list on parts.html (#209).
 //
 //   node scripts/search-index.mjs        (npm run search-index)
 //
-// Writes previews/_search.js from the pages themselves: each page's name and
-// section (previews/_site.js PAGES), its one-line description (its card on
-// index.html), its subtitle, and every docs section (.docs h2 and the words
-// under it, code samples left out). _site.js loads the file the first time
-// search opens, so pages that never search never fetch it.
+// Writes two things from the pages themselves, so neither can drift:
+//   - previews/_search.js: each page's name and group (previews/_site.js
+//     PAGES), its plain line (.ds-lead) or description, its subtitle, and
+//     every docs section (.docs h2 and the words under it, code samples left
+//     out). _site.js loads it the first time search opens;
+//   - the list in parts.html, between its markers: every page under its
+//     group, with the sample from the page itself (.ds-plain) beside it.
 //
 // Generated, never edited: `npm run check` fails when it differs from what
 // this script makes, so a page change that skips the rebuild is caught.
@@ -35,15 +37,37 @@ export const text = (html) => decode(html
 export const slug = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
 
+const pageList = () => [...read('previews/_site.js').matchAll(/\['([\w-]+\.html)', '([^']+)', '(\w+)'\]/g)].map((m) => ({ file: m[1], title: m[2], group: m[3] }));
+
+// parts.html with its list rewritten from the pages.
+const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+export function partsPage() {
+  const groups = [...read('previews/_site.js').match(/const GROUPS = \{([\s\S]*?)\};/)[1].matchAll(/(\w+): '([^']+)'/g)].map((m) => [m[1], m[2]]);
+  const pages = pageList();
+  const html = groups.map(([id, label]) => {
+    const rows = pages.filter((p) => p.group === id).map(({ file, title }) => {
+      const page = read(`previews/${file}`);
+      const lead = page.match(/<p class="ds-lead">([\s\S]*?)<\/p>/)?.[1];
+      const sub = text((page.match(/<p class="sub">([\s\S]*?)<\/p>/) ?? ['', ''])[1]);
+      const find = attr(`${title} ${label} ${file.slice(0, -5)} ${text(lead ?? '')} ${sub}`.toLowerCase());
+      const sample = page.match(/<div class="ds-plain" id="sample">([\s\S]*?)<\/div><!-- \/sample -->/)?.[1];
+      if (!sample) return `      <li data-find="${find}"><a href="previews/${file}">${title}</a></li>`;
+      // A picture of the part: nothing to tab to, no ids twice, menus shut.
+      const mini = sample.replace(/ (id|for|popovertarget|aria-haspopup)="[^"]*"/g, '').replace(/<div class="popover"[\s\S]*?<\/div><\/div>/, '').replace('role="status"', '').replaceAll('src="_', 'src="previews/_');
+      return `      <li class="item" data-find="${find}"><a href="previews/${file}"><b>${title}</b><span>${lead}</span></a><div class="mini" inert>${mini}</div></li>`;
+    });
+    const short = rows.every((r) => !r.includes('class="item"'));
+    return `  <section class="grp${short ? ' short' : ''}" id="${id}"><h2 class="ds-h">${label}</h2>\n    <ul>\n${rows.join('\n')}\n    </ul>\n  </section>`;
+  }).join('\n');
+  return read('parts.html').replace(/(<!-- list:[^>]*-->\n)[\s\S]*?(<!-- \/list -->)/, (_, a, b) => `${a}${html}\n${b}`);
+}
+
 export function searchIndex() {
-  const site = read('previews/_site.js');
-  const pages = [...site.matchAll(/\['([\w-]+\.html)', '([^']+)', '(\w+)'\]/g)].map((m) => ({ file: m[1], title: m[2], group: m[3] }));
-  const index = read('index.html');
+  const pages = pageList();
   const out = [];
   for (const { file, title, group } of pages) {
     const html = read(`previews/${file}`);
-    const card = index.match(new RegExp(`href="previews/${file.replace('.', '\\.')}"[\\s\\S]*?<div class="txt">([\\s\\S]*?)</div>`));
-    const desc = card ? text((card[1].match(/<span>([\s\S]*?)<\/span>/) ?? ['', ''])[1]) : '';
+    const desc = text((html.match(/<p class="ds-lead">([\s\S]*?)<\/p>/) ?? ['', (html.match(/<meta name="description" content="([^"]*)"/) ?? ['', ''])[1]])[1]);
     const sub = text((html.match(/<p class="sub">([\s\S]*?)<\/p>/) ?? ['', ''])[1]);
     const sections = [];
     const docsAt = html.search(/<div class="docs">/);
@@ -72,5 +96,6 @@ export function searchIndex() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(new URL('previews/_search.js', root), searchIndex());
-  console.log('wrote previews/_search.js');
+  writeFileSync(new URL('parts.html', root), partsPage());
+  console.log('wrote previews/_search.js and the list in parts.html');
 }

@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Buttons & links</title>
+<title>Buttons, brignano design</title>
+<meta name="description" content="Starts something. One coloured button on a screen, for what most people came to do.">
 <script src="_site.js"></script>
 <link rel="stylesheet" href="_preview.css">
 <link rel="stylesheet" href="../components.css">
@@ -25,7 +26,22 @@
 </style>
 </head>
 <body>
-<h1>Buttons & links</h1>
+<h1>Buttons</h1>
+<p class="ds-lead">Starts something. One coloured button on a screen, for what most people came to do.</p>
+<div class="ds-plain" id="sample"><div class="row"><button type="button" class="btn btn-primary">Send invoice</button><button type="button" class="btn">Save for later</button><button type="button" class="btn btn-ghost">Cancel</button><button type="button" class="btn btn-danger">Delete</button></div></div><!-- /sample -->
+<h2 class="ds-h ds-five-title">The same button in five products</h2>
+<p class="ds-five-say">Press any of them.</p>
+<div class="ds-five">
+  <div class="ds-house"><span>brignano.io</span><button type="button" class="btn btn-primary">New project</button></div>
+  <div data-product="guidebook"><span>Guidebook</span><button type="button" class="btn btn-primary">New guide</button></div>
+  <div data-product="driftwood"><span>Driftwood</span><button type="button" class="btn btn-primary">Run scan</button></div>
+  <div data-product="sites"><span>Sites</span><button type="button" class="btn btn-primary">Ask for a change</button></div>
+  <div data-product="homelab"><span>Homelab</span><button type="button" class="btn btn-primary">Add host</button></div>
+</div>
+<p class="ds-five-said" aria-live="polite"></p>
+
+<details class="ds-tech" id="technical">
+<summary>The technical part: every state, the code and the rules</summary>
 <p class="sub">Every variant in every state, from real attributes. Disabled is neutral, never hued and never faded.</p>
 <div class="pair">
   <div class="panel light"><span class="panel-label">Light</span>
@@ -233,5 +249,6 @@
     </ul>
   </section>
 </div>
+</details>
 </body>
 </html>

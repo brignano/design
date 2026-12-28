@@ -5,15 +5,16 @@
 //
 // `npm run check` reads files; it never renders a page. A page can pass every
 // rule and still be unreadable (a class collision once squashed the content
-// guidelines page, live and unnoticed). This opens index.html and every
-// previews/*.html (not previews/wireframes/) at 390px and 1280px, light and
+// guidelines page, live and unnoticed). This opens the pages at the root and every
+// previews/*.html (not previews/wireframes/), its technical part open, at 390px and 1280px, light and
 // dark, and fails on:
 //
 //   1. a console error or an uncaught page error;
 //   2. a failed request, or a 4xx/5xx response;
 //   3. the page scrolling sideways;
 //   4. a block with visible overflow whose content is more than 12px taller
-//      or wider than its box (a squashed or spilling block).
+//      or wider than its box (a squashed or spilling block);
+//   5. a sample on a part's page, or in the list, that is there but invisible.
 //
 // Deliberate cases go in ALLOW below, each with a reason. It is run in CI and
 // by hand; the package stays dependency-free (like fold.mjs). Needs
@@ -52,7 +53,7 @@ if (!base) {
 }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const pages = ['index.html', ...readdirSync(join(root, 'previews')).filter((f) => f.endsWith('.html')).map((f) => `previews/${f}`)]
+const pages = ['index.html', 'screen.html', 'parts.html', 'use.html', ...readdirSync(join(root, 'previews')).filter((f) => f.endsWith('.html')).map((f) => `previews/${f}?tech=1`)]
   .filter((p) => !only || p.includes(only));
 
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
@@ -79,6 +80,10 @@ for (const colorScheme of SCHEMES) {
         if (de.scrollWidth > de.clientWidth + 1) out.push(`scrolls sideways: content ${de.scrollWidth}px in a ${de.clientWidth}px window`);
         const skipped = allow.length ? new Set(document.querySelectorAll(allow.join(','))) : new Set();
         const name = (el) => el.tagName.toLowerCase() + (el.id ? `#${el.id}` : '') + (typeof el.className === 'string' && el.className.trim() ? `.${el.className.trim().split(/\s+/).join('.')}` : '');
+        // A part's sample that can't be seen: a dialog or a tooltip keeps its
+        // closed state's opacity unless the sample says otherwise.
+        for (const el of document.querySelectorAll('#sample *, .item .mini *'))
+          if (el.offsetWidth && !el.closest('[popover]') && !el.matches('input') && !el.getAnimations().length && getComputedStyle(el).opacity === '0') out.push(`sample is invisible: ${name(el)}`);
         for (const el of document.body.querySelectorAll('*')) {
           if (skipped.has(el)) continue;
           const cs = getComputedStyle(el);

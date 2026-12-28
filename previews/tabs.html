@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tabs</title>
+<title>Tabs, brignano design</title>
+<meta name="description" content="A few views of the same thing, side by side.">
 <script src="_site.js"></script>
 <link rel="stylesheet" href="_preview.css">
 <link rel="stylesheet" href="../components.css">
@@ -12,8 +13,12 @@
 </head>
 <body>
 <h1>Tabs</h1>
-<p class="sub">Switch between views of one thing. Underline in cobalt; scrolls sideways when the tabs don't fit.</p>
+<p class="ds-lead">A few views of the same thing, side by side.</p>
+<div class="ds-plain" id="sample"><div class="tabs"><div class="tabs-list" role="tablist" aria-label="Trip"><button type="button" role="tab" aria-selected="true">Plan</button><button type="button" role="tab" aria-selected="false">Bookings</button><button type="button" role="tab" aria-selected="false">Notes</button></div></div></div><!-- /sample -->
 
+<details class="ds-tech" id="technical">
+<summary>The technical part: every state, the code and the rules</summary>
+<p class="sub">Switch between views of one thing. Underline in cobalt; scrolls sideways when the tabs don't fit.</p>
 <div class="pair">
   <div class="panel light"><span class="panel-label">Light</span>
     <div class="tabs" data-demo>
@@ -130,5 +135,6 @@
     });
   });
 </script>
+</details>
 </body>
 </html>

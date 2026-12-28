@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Choices and switches</title>
+<title>Choices and switches, brignano design</title>
+<meta name="description" content="Tick any, pick one, or turn something on.">
 <script src="_site.js"></script>
 <link rel="stylesheet" href="_preview.css">
 <link rel="stylesheet" href="../components.css">
@@ -18,6 +19,11 @@
 </head>
 <body>
 <h1>Choices and switches</h1>
+<p class="ds-lead">Tick any, pick one, or turn something on.</p>
+<div class="ds-plain" id="sample"><div class="stack gap-3"><label class="choice"><input type="checkbox" checked><span>Email me</span></label><label class="choice"><input type="checkbox"><span>Text me</span></label><label class="choice"><input type="checkbox" role="switch" class="switch" checked><span>Weekly summary</span></label></div></div><!-- /sample -->
+
+<details class="ds-tech" id="technical">
+<summary>The technical part: every state, the code and the rules</summary>
 <p class="sub">Native checkboxes and radios in rows, a switch for settings that apply at once, and a segmented control for picking one of a few. Every state comes from a real attribute.</p>
 <div class="pair">
   <div class="panel light"><span class="panel-label">Light</span>
@@ -219,5 +225,6 @@
   // Preview only: indeterminate can only be set from script.
   document.querySelectorAll('[data-indeterminate]').forEach((el) => { el.indeterminate = true; });
 </script>
+</details>
 </body>
 </html>

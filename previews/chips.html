@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Filter chip</title>
+<title>Filter chips, brignano design</title>
+<meta name="description" content="Narrow a long list. Any number can be on at once.">
 <script src="_site.js"></script>
 <link rel="stylesheet" href="_preview.css">
 <link rel="stylesheet" href="../components.css">
@@ -25,7 +26,12 @@
 </style>
 </head>
 <body>
-<h1>Filter chip</h1>
+<h1>Filter chips</h1>
+<p class="ds-lead">Narrow a long list. Any number can be on at once.</p>
+<div class="ds-plain" id="sample"><div class="row"><button type="button" class="chip" aria-pressed="true">Quoted</button><button type="button" class="chip" aria-pressed="false">Booked</button><button type="button" class="chip" aria-pressed="false">Paid</button></div></div><!-- /sample -->
+
+<details class="ds-tech" id="technical">
+<summary>The technical part: every state, the code and the rules</summary>
 <p class="sub">A toggle for a filterable list. Press one to turn a filter on, press it again to turn it off, and any number can be on at once. The state comes from <code>aria-pressed</code>, never a class.</p>
 <div class="pair">
   <div class="panel light"><span class="panel-label">Light</span>
@@ -158,5 +164,6 @@
     update();
   }
 </script>
+</details>
 </body>
 </html>

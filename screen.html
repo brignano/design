@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A whole screen from five parts, brignano design</title>
+<meta name="description" content="Tap anything on a finished screen to see which part of the design system it is, and what it is for.">
+<link rel="canonical" href="https://design.brignano.io/screen.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/tile-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="brignano design">
+<meta property="og:url" content="https://design.brignano.io/screen.html">
+<meta property="og:title" content="A whole screen from five parts, brignano design">
+<meta property="og:description" content="Tap anything on a finished screen to see which part of the design system it is, and what it is for.">
+<meta property="og:image" content="https://design.brignano.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="brignano design: one set of parts, five product themes, light and dark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A whole screen from five parts, brignano design">
+<meta name="twitter:description" content="Tap anything on a finished screen to see which part of the design system it is, and what it is for.">
+<meta name="twitter:image" content="https://design.brignano.io/og.png">
+<script src="previews/_site.js"></script>
+<link rel="stylesheet" href="previews/_preview.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="previews/_root.css">
+</head>
+<body class="ds-root">
+<main class="ds-wrap" id="ds-main">
+  <h1 class="ds-h">A whole screen, from five parts</h1>
+  <p class="ds-lead">Tap anything on this screen to see which part it is.</p>
+  <div class="live">
+    <div class="app tap" id="tap"></div>
+    <div class="why" id="part" aria-live="polite"></div>
+  </div>
+  <details class="ds-tech"><summary>The technical part: templates</summary>
+    <p>Finished pages ship with the system: product page, app frame, settings, legal, article, changelog, error pages and email. Copy the HTML, change the words.</p>
+    <p><a href="parts.html#templates">See every template</a></p>
+  </details>
+  <noscript><p>The live sample needs JavaScript. <a href="parts.html">Every part is listed here</a>.</p></noscript>
+</main>
+<script>
+import('./previews/_looks.js').then(({ screen }) => {
+  const tap = document.getElementById('tap');
+  const out = document.getElementById('part');
+  if (!tap) return;
+  const PART = {
+    button: ['A button', 'The one thing most people came to do. It’s the only coloured one.', 'buttons'],
+    stat: ['Headline numbers', 'Three facts you can read without stopping.', 'kv-stat'],
+    msg: ['A message', 'Something needs you. It has an icon and words, so it never relies on colour alone.', 'feedback'],
+    table: ['A table', 'Names on the left, numbers lined up on the right.', 'table'],
+    pill: ['A status', 'One word for how a thing is doing.', 'status'],
+  };
+  let shown = 'msg';
+  function say(part) {
+    shown = part;
+    for (const e of tap.querySelectorAll('[data-part]')) e.classList.toggle('on', e.dataset.part === part);
+    for (const b of tap.parentElement.querySelectorAll('[data-say]')) b.setAttribute('aria-pressed', String(b.dataset.say === part));
+    const [h, w, page] = PART[part];
+    out.innerHTML = `<h2 class="ds-h">${h}</h2><p>${w}</p><p><a href="previews/${page}.html">See this part on its own</a></p>`;
+  }
+  const draw = () => { tap.innerHTML = screen(); say(shown); };
+  draw();
+  document.addEventListener('ds:look', draw, { signal: window.dsPage.signal });
+  tap.addEventListener('click', (e) => { const t = e.target.closest('[data-part]'); if (t) say(t.dataset.part); });
+  // The screen is a picture to a keyboard: the same five choices as buttons.
+  const keys = document.createElement('div');
+  keys.className = 'keys';
+  keys.setAttribute('role', 'group');
+  keys.setAttribute('aria-label', 'Parts on this screen');
+  keys.innerHTML = Object.entries(PART).map(([k, [h]]) => `<button type="button" class="btn btn-sm" data-say="${k}">${h}</button>`).join('');
+  keys.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) say(b.dataset.say); });
+  tap.after(keys);
+  say(shown);
+});
+</script>
+</body>
+</html>

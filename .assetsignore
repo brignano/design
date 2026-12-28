@@ -3,7 +3,10 @@
 .github
 .claude
 node_modules
-scripts
+# All of scripts/ except the theme generator, which "Make yours" runs in the browser.
+scripts/*
+!scripts/theme.mjs
+!scripts/colour.mjs
 releases
 wrangler.jsonc
 .assetsignore
